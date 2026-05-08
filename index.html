@@ -23,6 +23,10 @@
   --tinta-suave: #4a3828;
   --linea: #d4c8b0;
   --linea-suave: #e5dcc5;
+  --eje-dice: #6b8e23;
+  --eje-siente: #c2185b;
+  --eje-cree: #4a6fa5;
+  --eje-escucha: #b8860b;
   --serif-display: 'Playfair Display', serif;
   --serif: 'EB Garamond', serif;
   --mono: 'DM Mono', monospace;
@@ -71,8 +75,6 @@ input:focus, textarea:focus, select:focus {
 
 textarea { resize: vertical; min-height: 60px; font-family: var(--serif); }
 
-/* === LAYOUT === */
-
 .app {
   max-width: 1400px;
   margin: 0 auto;
@@ -95,7 +97,6 @@ header.head {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1;
-  color: var(--tinta);
 }
 
 .titulo-app em {
@@ -131,7 +132,6 @@ header.head {
   color: var(--tinta);
   transition: all 0.15s;
 }
-
 .btn:hover { background: var(--tinta); color: var(--crema); }
 
 .btn-primario {
@@ -158,8 +158,6 @@ header.head {
 }
 .btn-ia:hover { background: var(--oro); color: var(--crema-claro); border-style: solid; }
 .btn-ia[disabled] { opacity: 0.5; cursor: not-allowed; }
-
-/* === METADATOS === */
 
 .metadatos {
   background: var(--crema-claro);
@@ -189,8 +187,6 @@ header.head {
   line-height: 1.8;
 }
 
-/* === PESTAÑAS / NAVEGACIÓN === */
-
 .tabs {
   display: flex;
   gap: 0;
@@ -211,9 +207,7 @@ header.head {
   margin-bottom: -1px;
   transition: all 0.15s;
 }
-
 .tab:hover { color: var(--tinta); }
-
 .tab.activa {
   color: var(--tinta);
   border-bottom-color: var(--siena);
@@ -227,7 +221,6 @@ header.head {
   color: var(--tinta);
   padding: 1px 6px;
   margin-left: 6px;
-  border-radius: 0;
 }
 .tab.activa .tab-conteo { background: var(--siena); color: var(--crema-claro); }
 
@@ -239,21 +232,14 @@ header.head {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* === SECCIONES === */
-
 .seccion-titulo {
   font-family: var(--serif-display);
   font-size: 28px;
   font-weight: 600;
   margin-bottom: 6px;
-  color: var(--tinta);
 }
 
-.seccion-titulo em {
-  font-style: italic;
-  color: var(--siena);
-  font-weight: 400;
-}
+.seccion-titulo em { font-style: italic; color: var(--siena); font-weight: 400; }
 
 .seccion-descr {
   font-family: var(--serif);
@@ -270,8 +256,6 @@ header.head {
   margin-bottom: 20px;
   flex-wrap: wrap;
 }
-
-/* === LISTA DE ELEMENTOS === */
 
 .lista-items {
   display: flex;
@@ -309,7 +293,6 @@ header.head {
   font-family: var(--serif);
   font-size: 17px;
   line-height: 1.5;
-  color: var(--tinta);
   margin-bottom: 8px;
   white-space: pre-wrap;
 }
@@ -329,12 +312,28 @@ header.head {
   font-size: 9px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 2px 8px;
+  padding: 2px 8px 2px 18px;
   margin-right: 4px;
   background: var(--crema-oscuro);
   color: var(--tinta-suave);
   border: 1px solid var(--linea);
+  position: relative;
 }
+.item-eje::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--linea);
+}
+.item-eje[data-eje="dice"]::before { background: var(--eje-dice); }
+.item-eje[data-eje="siente"]::before { background: var(--eje-siente); }
+.item-eje[data-eje="cree"]::before { background: var(--eje-cree); }
+.item-eje[data-eje="escucha"]::before { background: var(--eje-escucha); }
 
 .item-relaciones {
   margin-top: 10px;
@@ -353,9 +352,7 @@ header.head {
   background: var(--crema);
   border: 1px solid var(--linea);
   color: var(--tinta-suave);
-  cursor: pointer;
 }
-.item-relaciones .rel-tag:hover { color: var(--siena); border-color: var(--siena); }
 
 .item-acciones {
   position: absolute;
@@ -387,8 +384,6 @@ header.head {
   background: var(--crema-claro);
 }
 
-/* === FORMULARIOS DE NUEVO ITEM === */
-
 .form-nuevo {
   background: var(--crema-claro);
   border: 1px solid var(--linea);
@@ -404,7 +399,6 @@ header.head {
   gap: 12px;
   margin-bottom: 12px;
 }
-
 .form-row.dos { grid-template-columns: 1fr 1fr; }
 
 .form-label {
@@ -455,25 +449,66 @@ header.head {
   color: var(--crema-claro);
   border-color: var(--siena);
 }
-
-/* === MAPA SEMÁNTICO === */
+.checkbox-item .punto-eje {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
 
 #panel-mapa { padding-bottom: 40px; }
 
-.mapa-controles {
+.mapa-filtros-ejes {
+  background: var(--crema-claro);
+  border: 1px solid var(--linea);
+  padding: 14px 18px;
+  margin-bottom: 18px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  gap: 10px;
   flex-wrap: wrap;
-  gap: 16px;
 }
 
-.mapa-leyenda {
+.filtros-label {
   font-family: var(--mono);
   font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
   color: var(--tinta-suave);
+  margin-right: 4px;
+}
+
+.filtro-eje {
+  font-family: var(--mono);
+  font-size: 10px;
   letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 12px 6px 24px;
+  border: 1px solid var(--linea);
+  background: var(--crema);
+  color: var(--tinta-suave);
+  position: relative;
+}
+.filtro-eje::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--linea);
+}
+.filtro-eje[data-eje="dice"]::before { background: var(--eje-dice); }
+.filtro-eje[data-eje="siente"]::before { background: var(--eje-siente); }
+.filtro-eje[data-eje="cree"]::before { background: var(--eje-cree); }
+.filtro-eje[data-eje="escucha"]::before { background: var(--eje-escucha); }
+.filtro-eje:hover { border-color: var(--tinta); color: var(--tinta); }
+.filtro-eje.activo {
+  background: var(--tinta);
+  color: var(--crema-claro);
+  border-color: var(--tinta);
 }
 
 .mapa-contenedor {
@@ -490,49 +525,152 @@ header.head {
   display: block;
 }
 
-.mapa-anillos-config {
+.anillos-config {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 20px;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 24px;
 }
 
-.mapa-anillos-config .config-item label {
-  font-family: var(--mono);
-  font-size: 9px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--tinta-suave);
-  display: block;
-  margin-bottom: 4px;
+.anillo-fila {
+  background: var(--crema-claro);
+  border: 1px solid var(--linea);
+  padding: 14px 16px;
 }
+
+.anillo-fila-header {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--tinta-suave);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.anillo-num {
+  background: var(--tinta);
+  color: var(--crema);
+  padding: 2px 8px;
+  font-weight: 500;
+}
+
+.anillo-titulo {
+  font-family: var(--serif-display);
+  font-size: 17px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--tinta);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.anillo-funcion {
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--serif);
+  color: var(--tinta-suave);
+  font-size: 13px;
+}
+
+.anillo-input-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.btn-mas {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 500;
+  padding: 0 20px;
+  border: 1px solid var(--siena);
+  background: var(--siena);
+  color: var(--crema-claro);
+  cursor: pointer;
+  transition: all 0.15s;
+  line-height: 1;
+}
+.btn-mas:hover { background: var(--herrumbre); border-color: var(--herrumbre); }
+
+.anillo-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.tag-palabra {
+  font-family: var(--serif);
+  font-size: 13px;
+  padding: 4px 26px 4px 12px;
+  background: var(--crema);
+  border: 1px solid var(--linea);
+  color: var(--tinta);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tag-palabra .tag-cerrar {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  font-family: var(--mono);
+  font-size: 14px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tinta-suave);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  line-height: 1;
+}
+.tag-palabra .tag-cerrar:hover { color: var(--herrumbre); }
+
+.anillo-tags-vacio {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--tinta-suave);
+  margin-top: 8px;
+}
+
+.tema-central-fila {
+  background: var(--crema-claro);
+  border: 1px solid var(--oro);
+  padding: 14px 16px;
+}
+.tema-central-fila .anillo-num { background: var(--oro); }
 
 .tema-central-input {
   font-family: var(--serif-display);
-  font-size: 22px;
+  font-size: 20px;
   font-style: italic;
-  text-align: center;
-  border: 2px solid var(--oro);
-  background: var(--crema);
-  padding: 14px;
+  border: 1px solid var(--oro);
+  background: #fff;
+  padding: 12px;
 }
 
-/* Nodos del mapa */
-.nodo-mapa {
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.nodo-mapa:hover .nodo-circulo { stroke-width: 2; }
+.nodo-mapa { transition: opacity 0.2s; }
 .nodo-mapa text {
   font-family: var(--serif);
   font-size: 12px;
   pointer-events: none;
   user-select: none;
 }
+.nodo-mapa.atenuado { opacity: 0.18; }
 
-.cuadrante-bg {
-  opacity: 0.18;
-}
+.cuadrante-bg { opacity: 0.18; }
 
 .cuadrante-titulo {
   font-family: var(--mono);
@@ -548,8 +686,11 @@ header.head {
   font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  fill: var(--tinta-suave);
 }
+.eje-titulo[data-eje="dice"] { fill: var(--eje-dice); }
+.eje-titulo[data-eje="siente"] { fill: var(--eje-siente); }
+.eje-titulo[data-eje="cree"] { fill: var(--eje-cree); }
+.eje-titulo[data-eje="escucha"] { fill: var(--eje-escucha); }
 
 .anillo-etiqueta {
   font-family: var(--mono);
@@ -560,91 +701,9 @@ header.head {
   pointer-events: none;
 }
 
-/* Panel lateral del mapa */
-.mapa-grid {
-  display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 24px;
-}
-
 @media (max-width: 980px) {
-  .mapa-grid { grid-template-columns: 1fr; }
   .metadatos { grid-template-columns: 1fr; }
-  .mapa-anillos-config { grid-template-columns: 1fr 1fr; }
 }
-
-.panel-asignar {
-  background: var(--crema-claro);
-  border: 1px solid var(--linea);
-  padding: 20px;
-  max-height: 700px;
-  overflow-y: auto;
-}
-
-.panel-asignar h3 {
-  font-family: var(--serif-display);
-  font-size: 18px;
-  margin-bottom: 6px;
-  font-weight: 600;
-}
-
-.panel-asignar .descr {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 13px;
-  color: var(--tinta-suave);
-  margin-bottom: 16px;
-}
-
-.asignar-grupo {
-  margin-bottom: 18px;
-}
-
-.asignar-grupo h4 {
-  font-family: var(--mono);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--tinta-suave);
-  margin-bottom: 8px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--linea);
-}
-
-.elem-asignable {
-  font-family: var(--serif);
-  font-size: 13px;
-  padding: 6px 10px;
-  margin-bottom: 4px;
-  background: var(--crema);
-  border: 1px solid var(--linea);
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-.elem-asignable:hover { border-color: var(--siena); background: #fff; }
-.elem-asignable.en-mapa {
-  background: var(--salvia);
-  color: #fff;
-  border-color: var(--salvia-oscuro);
-}
-.elem-asignable.en-mapa::after {
-  content: '✓';
-  font-family: var(--mono);
-  font-size: 12px;
-}
-
-/* === CITAS === */
-
-.citas-form-fuentes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-/* === BIBLIOGRAFÍA === */
 
 .bib-form {
   background: var(--crema-claro);
@@ -695,7 +754,6 @@ header.head {
   font-family: var(--serif);
   font-size: 15px;
   line-height: 1.6;
-  color: var(--tinta);
   text-indent: -2em;
   padding-left: 2em;
   min-height: 60px;
@@ -708,8 +766,6 @@ header.head {
   letter-spacing: 0.12em;
   color: var(--tinta-suave);
   margin-bottom: 6px;
-  text-indent: 0;
-  padding-left: 0;
 }
 
 .bib-item {
@@ -733,8 +789,6 @@ header.head {
   text-indent: 0;
 }
 .bib-item:hover .bib-item-acciones { opacity: 1; }
-
-/* === MODAL CITA-RELACIONES === */
 
 .modal-overlay {
   display: none;
@@ -792,29 +846,16 @@ header.head {
   color: var(--tinta-suave);
 }
 
-/* === MODO LECTURA === */
-
-body.modo-lectura .controles-globales,
 body.modo-lectura .seccion-acciones,
 body.modo-lectura .item-acciones,
 body.modo-lectura .form-nuevo,
 body.modo-lectura .bib-form,
-body.modo-lectura .panel-asignar,
-body.modo-lectura .mapa-anillos-config,
-body.modo-lectura .btn-ia,
-body.modo-lectura .item-relaciones .rel-tag {
+body.modo-lectura .anillos-config,
+body.modo-lectura .btn-ia {
   display: none !important;
 }
 
 body.modo-lectura .item:hover .item-acciones { display: none !important; }
-
-body.modo-lectura .mapa-grid {
-  grid-template-columns: 1fr;
-}
-
-body.modo-lectura .tabs {
-  margin-bottom: 40px;
-}
 
 body.modo-lectura input,
 body.modo-lectura textarea,
@@ -825,43 +866,9 @@ body.modo-lectura select {
 }
 
 body.modo-lectura .tema-central-input {
-  border: 2px solid var(--oro);
+  border: 1px solid var(--oro);
   background: var(--crema);
 }
-
-body.modo-lectura .metadatos {
-  grid-template-columns: 1fr 1fr 1fr;
-}
-
-/* === IA: PANEL DE SUGERENCIAS === */
-
-.ia-panel {
-  display: none;
-  background: var(--crema-claro);
-  border: 1px dashed var(--oro);
-  padding: 20px;
-  margin: 20px 0;
-}
-.ia-panel.abierto { display: block; }
-
-.ia-panel-titulo {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--oro);
-  margin-bottom: 12px;
-}
-
-.ia-mensaje {
-  font-family: var(--serif);
-  font-style: italic;
-  color: var(--tinta-suave);
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-/* === FOOTER === */
 
 footer {
   margin-top: 60px;
@@ -881,51 +888,13 @@ footer em {
   text-transform: none;
   letter-spacing: 0;
   font-size: 12px;
-  color: var(--tinta-suave);
 }
 
-/* === HOJA DE RUTA === */
-
-.ruta-vacia {
-  font-style: italic;
-  color: var(--tinta-suave);
-  padding: 20px;
-  text-align: center;
-}
-
-.ruta-item {
-  background: var(--crema-claro);
-  border: 1px solid var(--linea);
-  padding: 14px 18px;
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  cursor: move;
-}
-.ruta-item:hover { border-color: var(--siena); }
-.ruta-item.dragging { opacity: 0.4; }
-
-.ruta-num {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  color: var(--tinta-suave);
-  min-width: 30px;
-}
-
-.ruta-texto { flex: 1; font-family: var(--serif); }
-
-.ruta-acciones { display: flex; gap: 6px; }
-
-/* Imprimir / exportar */
 @media print {
   .controles-globales, .seccion-acciones, .item-acciones, .form-nuevo,
-  .bib-form, .panel-asignar, .mapa-anillos-config, .btn-ia, .tabs,
-  .item-relaciones .rel-tag { display: none !important; }
+  .bib-form, .anillos-config, .btn-ia, .tabs, .mapa-filtros-ejes { display: none !important; }
   .panel { display: block !important; page-break-after: always; }
   body { background: white; }
-  .mapa-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -933,7 +902,6 @@ footer em {
 
 <div class="app">
 
-<!-- ============== CABECERA ============== -->
 <header class="head">
   <div>
     <h1 class="titulo-app">Cartografía <em>del ensayo</em></h1>
@@ -948,7 +916,6 @@ footer em {
   </div>
 </header>
 
-<!-- ============== METADATOS ============== -->
 <section class="metadatos">
   <div>
     <label>Título del ensayo</label>
@@ -970,7 +937,6 @@ footer em {
   </div>
 </section>
 
-<!-- ============== PESTAÑAS ============== -->
 <nav class="tabs" id="tabs">
   <button class="tab activa" data-panel="mapa">Mapa semántico</button>
   <button class="tab" data-panel="ideas">Ideas <span class="tab-conteo" id="cnt-ideas">0</span></button>
@@ -983,93 +949,81 @@ footer em {
   <button class="tab" data-panel="bibliografia">Bibliografía <span class="tab-conteo" id="cnt-bib">0</span></button>
 </nav>
 
-<!-- ============== PANEL: MAPA SEMÁNTICO ============== -->
 <section class="panel activo" id="panel-mapa">
   <h2 class="seccion-titulo"><em>Mapa</em> semántico</h2>
-  <p class="seccion-descr">Núcleo concéntrico del tema, cuadrantes funcionales y ejes discursivos. Las hipótesis y preguntas que cargues en sus paneles aparecen aquí automáticamente. Las palabras de los anillos, contradicciones y palabras opuestas se asignan desde sus paneles y desde el panel lateral.</p>
+  <p class="seccion-descr">Centro: el tema. Tres anillos concéntricos (sinónimos, palabras relacionadas, proximidad semántica). Cuatro cuadrantes (contradicciones, hipótesis, palabras opuestas, preguntas) que se alimentan automáticamente desde sus paneles. Cuatro ejes discursivos transversales (lo que se dice, se siente, se cree, se escucha) asignables a cualquier elemento, filtrables aquí.</p>
 
   <div class="seccion-acciones">
-    <button class="btn-ia" onclick="iaPanelMapa()" disabled title="Disponible en versión con IA">
-      ✦ Sugerir conexiones (IA)
-    </button>
-    <button class="btn-ia" onclick="iaPanelTensiones()" disabled title="Disponible en versión con IA">
-      ✦ Detectar tensiones y zonas vacías (IA)
-    </button>
+    <button class="btn-ia" onclick="iaPanelMapa()" disabled title="Disponible en versión con IA">✦ Sugerir conexiones (IA)</button>
+    <button class="btn-ia" onclick="iaPanelTensiones()" disabled title="Disponible en versión con IA">✦ Detectar tensiones y zonas vacías (IA)</button>
   </div>
 
-  <div class="ia-panel" id="ia-panel-mapa">
-    <div class="ia-panel-titulo">✦ Sugerencias del modelo</div>
-    <div class="ia-mensaje" id="ia-panel-mapa-msg"></div>
+  <div class="mapa-filtros-ejes">
+    <span class="filtros-label">Filtrar por eje discursivo:</span>
+    <button class="filtro-eje" data-eje="dice" onclick="alternarFiltroEje('dice')">Lo que se dice</button>
+    <button class="filtro-eje" data-eje="siente" onclick="alternarFiltroEje('siente')">Lo que se siente</button>
+    <button class="filtro-eje" data-eje="cree" onclick="alternarFiltroEje('cree')">Lo que se cree</button>
+    <button class="filtro-eje" data-eje="escucha" onclick="alternarFiltroEje('escucha')">Lo que se escucha</button>
+    <button class="btn-suave" onclick="limpiarFiltrosEjes()" id="btn-limpiar-filtros" style="display:none">Limpiar filtros</button>
   </div>
 
-  <div class="mapa-anillos-config">
-    <div class="config-item">
-      <label>Anillo 1 (centro)</label>
-      <input type="text" id="anillo-1" value="Palabras relacionadas" oninput="actualizarMapa()">
+  <div class="anillos-config" id="anillos-config">
+
+    <div class="anillo-fila tema-central-fila">
+      <div class="anillo-fila-header">
+        <span class="anillo-num">CENTRO</span>
+        <span class="anillo-titulo">Tema</span>
+        <span class="anillo-funcion">— el concepto fundante del ensayo</span>
+      </div>
+      <input type="text" id="tema-central" class="tema-central-input" placeholder="Una palabra o frase que nombre el tema central…" oninput="actualizarMapa()">
     </div>
-    <div class="config-item">
-      <label>Anillo 2</label>
-      <input type="text" id="anillo-2" value="Sinónimos" oninput="actualizarMapa()">
+
+    <div class="anillo-fila">
+      <div class="anillo-fila-header">
+        <span class="anillo-num">ANILLO 1</span>
+        <span class="anillo-titulo">Sinónimos</span>
+        <span class="anillo-funcion">— términos de significado equivalente o muy cercano al tema</span>
+      </div>
+      <div class="anillo-input-row">
+        <input type="text" data-anillo-input="1" placeholder="Una palabra o expresión sinónima del tema…" onkeydown="if(event.key==='Enter'){event.preventDefault(); agregarPalabraAnillo(1);}">
+        <button class="btn-mas" onclick="agregarPalabraAnillo(1)" title="Agregar al anillo">+</button>
+      </div>
+      <div class="anillo-tags" id="tags-anillo-1"></div>
     </div>
-    <div class="config-item">
-      <label>Anillo 3</label>
-      <input type="text" id="anillo-3" value="Proximidad semántica" oninput="actualizarMapa()">
+
+    <div class="anillo-fila">
+      <div class="anillo-fila-header">
+        <span class="anillo-num">ANILLO 2</span>
+        <span class="anillo-titulo">Palabras relacionadas</span>
+        <span class="anillo-funcion">— términos que se asocian temática o semánticamente al tema</span>
+      </div>
+      <div class="anillo-input-row">
+        <input type="text" data-anillo-input="2" placeholder="Una palabra o frase que se asocie al tema sin ser sinónima…" onkeydown="if(event.key==='Enter'){event.preventDefault(); agregarPalabraAnillo(2);}">
+        <button class="btn-mas" onclick="agregarPalabraAnillo(2)" title="Agregar al anillo">+</button>
+      </div>
+      <div class="anillo-tags" id="tags-anillo-2"></div>
     </div>
-    <div class="config-item">
-      <label>Anillo 4 (exterior)</label>
-      <input type="text" id="anillo-4" value="Lo que se dice" oninput="actualizarMapa()">
+
+    <div class="anillo-fila">
+      <div class="anillo-fila-header">
+        <span class="anillo-num">ANILLO 3</span>
+        <span class="anillo-titulo">Proximidad semántica</span>
+        <span class="anillo-funcion">— términos cercanos por campo conceptual, contexto o resonancia</span>
+      </div>
+      <div class="anillo-input-row">
+        <input type="text" data-anillo-input="3" placeholder="Una palabra o frase con proximidad conceptual o contextual…" onkeydown="if(event.key==='Enter'){event.preventDefault(); agregarPalabraAnillo(3);}">
+        <button class="btn-mas" onclick="agregarPalabraAnillo(3)" title="Agregar al anillo">+</button>
+      </div>
+      <div class="anillo-tags" id="tags-anillo-3"></div>
     </div>
+
   </div>
 
-  <div class="mapa-grid">
-    <div class="mapa-contenedor">
-      <input type="text" id="tema-central" class="tema-central-input" placeholder="Tema central del ensayo" oninput="actualizarMapa()">
-      <svg id="svg-mapa" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" style="margin-top:20px"></svg>
-    </div>
-
-    <aside class="panel-asignar">
-      <h3>Asignar al mapa</h3>
-      <p class="descr">Las hipótesis y preguntas aparecen en sus cuadrantes. Aquí asignas palabras a anillos, contradicciones y palabras opuestas.</p>
-
-      <div class="asignar-grupo">
-        <h4>Anillos: agregar palabra</h4>
-        <div style="display:grid; grid-template-columns: 1fr auto; gap:6px; margin-bottom:6px">
-          <input type="text" id="nuevo-anillo-palabra" placeholder="palabra o sintagma">
-          <select id="nuevo-anillo-num" style="width:auto">
-            <option value="1">Anillo 1</option>
-            <option value="2">Anillo 2</option>
-            <option value="3">Anillo 3</option>
-            <option value="4">Anillo 4</option>
-          </select>
-        </div>
-        <button class="btn-suave" onclick="agregarPalabraAnillo()">+ Agregar al anillo</button>
-        <div id="lista-anillos" style="margin-top:10px"></div>
-      </div>
-
-      <div class="asignar-grupo">
-        <h4>Cuadrante: hipótesis</h4>
-        <div id="lista-cuad-hipotesis" style="font-family: var(--mono); font-size:11px; color: var(--tinta-suave)"></div>
-      </div>
-
-      <div class="asignar-grupo">
-        <h4>Cuadrante: preguntas</h4>
-        <div id="lista-cuad-preguntas" style="font-family: var(--mono); font-size:11px; color: var(--tinta-suave)"></div>
-      </div>
-
-      <div class="asignar-grupo">
-        <h4>Cuadrante: contradicciones</h4>
-        <div id="lista-cuad-contradicciones" style="font-family: var(--mono); font-size:11px; color: var(--tinta-suave)"></div>
-      </div>
-
-      <div class="asignar-grupo">
-        <h4>Cuadrante: palabras opuestas</h4>
-        <div id="lista-cuad-opuestas" style="font-family: var(--mono); font-size:11px; color: var(--tinta-suave)"></div>
-      </div>
-    </aside>
+  <div class="mapa-contenedor">
+    <svg id="svg-mapa" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg"></svg>
   </div>
 </section>
 
-<!-- ============== PANEL: IDEAS ============== -->
 <section class="panel" id="panel-ideas">
   <h2 class="seccion-titulo">Ideas <em>centrales y secundarias</em></h2>
   <p class="seccion-descr">Las ideas centrales sostienen el ensayo; las secundarias lo ramifican y lo precisan.</p>
@@ -1107,15 +1061,12 @@ footer em {
   <div class="lista-items" id="lista-ideas"></div>
 </section>
 
-<!-- ============== PANEL: HIPÓTESIS ============== -->
 <section class="panel" id="panel-hipotesis">
   <h2 class="seccion-titulo"><em>Hipótesis</em></h2>
   <p class="seccion-descr">Conjeturas provisionales sobre el tema. Cada hipótesis aparecerá como nodo en el cuadrante superior derecho del mapa.</p>
   <div class="seccion-acciones">
     <button class="btn btn-primario" onclick="abrirForm('form-hipotesis')">+ Nueva hipótesis</button>
-    <button class="btn-ia" onclick="iaSugerirHipotesis()" disabled title="Disponible en versión con IA">
-      ✦ Sugerir hipótesis derivadas (IA)
-    </button>
+    <button class="btn-ia" onclick="iaSugerirHipotesis()" disabled title="Disponible en versión con IA">✦ Sugerir hipótesis derivadas (IA)</button>
     <button class="btn btn-peligro btn-suave" onclick="limpiarSeccion('hipotesis')">Limpiar todo</button>
   </div>
   <div class="form-nuevo" id="form-hipotesis">
@@ -1139,20 +1090,13 @@ footer em {
   <div class="lista-items" id="lista-hipotesis"></div>
 </section>
 
-<!-- ============== PANEL: PREGUNTAS ============== -->
 <section class="panel" id="panel-preguntas">
   <h2 class="seccion-titulo"><em>Preguntas</em> clave</h2>
   <p class="seccion-descr">Las preguntas que el ensayo se hace y que orientan la búsqueda. Aparecen en el cuadrante inferior derecho del mapa.</p>
   <div class="seccion-acciones">
     <button class="btn btn-primario" onclick="abrirForm('form-pregunta')">+ Nueva pregunta</button>
-    <button class="btn-ia" onclick="iaSugerirPreguntas()" disabled title="Disponible en versión con IA">
-      ✦ Sugerir preguntas a partir del material (IA)
-    </button>
+    <button class="btn-ia" onclick="iaSugerirPreguntas()" disabled title="Disponible en versión con IA">✦ Sugerir preguntas a partir del material (IA)</button>
     <button class="btn btn-peligro btn-suave" onclick="limpiarSeccion('preguntas')">Limpiar todo</button>
-  </div>
-  <div class="ia-panel" id="ia-panel-preguntas">
-    <div class="ia-panel-titulo">✦ Preguntas sugeridas</div>
-    <div class="ia-mensaje" id="ia-panel-preguntas-msg"></div>
   </div>
   <div class="form-nuevo" id="form-pregunta">
     <div class="form-row">
@@ -1175,7 +1119,6 @@ footer em {
   <div class="lista-items" id="lista-preguntas"></div>
 </section>
 
-<!-- ============== PANEL: APUNTES ============== -->
 <section class="panel" id="panel-apuntes">
   <h2 class="seccion-titulo"><em>Apuntes</em></h2>
   <p class="seccion-descr">Notas libres, ocurrencias, fragmentos. La materia prima del ensayo antes de tomar forma.</p>
@@ -1204,7 +1147,6 @@ footer em {
   <div class="lista-items" id="lista-apuntes"></div>
 </section>
 
-<!-- ============== PANEL: CONTRADICCIONES ============== -->
 <section class="panel" id="panel-contradicciones">
   <h2 class="seccion-titulo"><em>Contradicciones</em></h2>
   <p class="seccion-descr">Tensiones internas, paradojas, pliegues del tema que no se resuelven fácilmente. Aparecen en el cuadrante superior izquierdo del mapa.</p>
@@ -1233,10 +1175,9 @@ footer em {
   <div class="lista-items" id="lista-contradicciones"></div>
 </section>
 
-<!-- ============== PANEL: PALABRAS OPUESTAS ============== -->
 <section class="panel" id="panel-opuestas">
   <h2 class="seccion-titulo">Palabras <em>opuestas</em></h2>
-  <p class="seccion-descr">Términos que se oponen al tema, su negativo, lo que el tema no es. Aparecen en el cuadrante inferior izquierdo del mapa.</p>
+  <p class="seccion-descr">Términos o frases que se oponen al tema, su negativo, lo que el tema no es. Aparecen en el cuadrante inferior izquierdo del mapa.</p>
   <div class="seccion-acciones">
     <button class="btn btn-primario" onclick="abrirForm('form-opuesta')">+ Nueva palabra opuesta</button>
     <button class="btn btn-peligro btn-suave" onclick="limpiarSeccion('opuestas')">Limpiar todo</button>
@@ -1262,7 +1203,6 @@ footer em {
   <div class="lista-items" id="lista-opuestas"></div>
 </section>
 
-<!-- ============== PANEL: CITAS ============== -->
 <section class="panel" id="panel-citas">
   <h2 class="seccion-titulo">Citas <em>textuales</em></h2>
   <p class="seccion-descr">Fragmentos coleccionados de tus lecturas. Al guardar, el sistema sugiere automáticamente qué elementos del mapa, hipótesis y preguntas se relacionan léxicamente con la cita.</p>
@@ -1301,7 +1241,6 @@ footer em {
   <div class="lista-items" id="lista-citas"></div>
 </section>
 
-<!-- ============== PANEL: BIBLIOGRAFÍA ============== -->
 <section class="panel" id="panel-bibliografia">
   <h2 class="seccion-titulo"><em>Bibliografía</em> en formato APA</h2>
   <p class="seccion-descr">Carga las referencias por tipo de fuente. El sistema genera automáticamente la entrada en formato APA (séptima edición).</p>
@@ -1338,7 +1277,6 @@ footer em {
 
 </div>
 
-<!-- ============== MODAL DE RELACIONES DE CITA ============== -->
 <div class="modal-overlay" id="modal-cita-rel">
   <div class="modal">
     <button class="modal-cierre" onclick="cerrarModal()">×</button>
@@ -1358,82 +1296,64 @@ footer em {
 </footer>
 
 <script>
-// =============================================================
-//  ESTADO GLOBAL
-// =============================================================
-
-const STORAGE_KEY = 'cartografia_ensayo_v1';
+const STORAGE_KEY = 'cartografia_ensayo_v2';
 
 const EJES = [
-  { id: 'dice', label: 'Lo que se dice' },
-  { id: 'siente', label: 'Lo que se siente' },
-  { id: 'cree', label: 'Lo que se cree' },
-  { id: 'escucha', label: 'Lo que se escucha' }
+  { id: 'dice',    label: 'Lo que se dice',    color: '#6b8e23' },
+  { id: 'siente',  label: 'Lo que se siente',  color: '#c2185b' },
+  { id: 'cree',    label: 'Lo que se cree',    color: '#4a6fa5' },
+  { id: 'escucha', label: 'Lo que se escucha', color: '#b8860b' }
+];
+
+const ANILLOS = [
+  { num: 1, titulo: 'Sinónimos' },
+  { num: 2, titulo: 'Palabras relacionadas' },
+  { num: 3, titulo: 'Proximidad semántica' }
 ];
 
 let estado = {
   meta: { titulo: '', autor: '', descripcion: '', inicio: null, modificado: null },
-  anillos: { 1: 'Palabras relacionadas', 2: 'Sinónimos', 3: 'Proximidad semántica', 4: 'Lo que se dice' },
   temaCentral: '',
-  palabrasAnillos: [], // {id, texto, anillo: 1-4}
-  ideas: [],            // {id, tipo: 'idea-central'|'idea-secundaria', contenido, ejes, rels}
-  hipotesis: [],
-  preguntas: [],
-  apuntes: [],
-  contradicciones: [],
-  opuestas: [],
-  citas: [],            // {id, contenido, autor, obra, ejes, rels}
-  bibliografia: [],     // {id, tipo, campos, apa}
+  palabrasAnillos: [],
+  ideas: [], hipotesis: [], preguntas: [], apuntes: [],
+  contradicciones: [], opuestas: [], citas: [], bibliografia: [],
+  filtrosEjes: []
 };
 
 let editandoId = null;
-let editandoTipo = null;
 let citaPendienteRelaciones = null;
 
-// =============================================================
-//  PERSISTENCIA
-// =============================================================
-
 function guardarEstado() {
-  estado.meta.titulo = document.getElementById('meta-titulo').value;
-  estado.meta.autor = document.getElementById('meta-autor').value;
-  estado.meta.descripcion = document.getElementById('meta-descr').value;
+  const tit = document.getElementById('meta-titulo');
+  const aut = document.getElementById('meta-autor');
+  const dsc = document.getElementById('meta-descr');
+  const tem = document.getElementById('tema-central');
+  if (tit) estado.meta.titulo = tit.value;
+  if (aut) estado.meta.autor = aut.value;
+  if (dsc) estado.meta.descripcion = dsc.value;
+  if (tem) estado.temaCentral = tem.value;
   if (!estado.meta.inicio) estado.meta.inicio = new Date().toISOString();
   estado.meta.modificado = new Date().toISOString();
-
-  estado.anillos[1] = document.getElementById('anillo-1').value;
-  estado.anillos[2] = document.getElementById('anillo-2').value;
-  estado.anillos[3] = document.getElementById('anillo-3').value;
-  estado.anillos[4] = document.getElementById('anillo-4').value;
-  estado.temaCentral = document.getElementById('tema-central').value;
-
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
-  } catch(e) { console.warn('No se pudo guardar en localStorage:', e); }
-
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); }
+  catch(e) { console.warn(e); }
   actualizarMetadatosUI();
 }
 
 function cargarEstado() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const guardado = JSON.parse(raw);
-      estado = Object.assign(estado, guardado);
-    }
-  } catch(e) { console.warn('Error al cargar estado:', e); }
+    if (raw) estado = Object.assign(estado, JSON.parse(raw));
+  } catch(e) { console.warn(e); }
 
   document.getElementById('meta-titulo').value = estado.meta.titulo || '';
   document.getElementById('meta-autor').value = estado.meta.autor || '';
   document.getElementById('meta-descr').value = estado.meta.descripcion || '';
-  document.getElementById('anillo-1').value = estado.anillos[1] || 'Palabras relacionadas';
-  document.getElementById('anillo-2').value = estado.anillos[2] || 'Sinónimos';
-  document.getElementById('anillo-3').value = estado.anillos[3] || 'Proximidad semántica';
-  document.getElementById('anillo-4').value = estado.anillos[4] || 'Lo que se dice';
   document.getElementById('tema-central').value = estado.temaCentral || '';
 
   actualizarMetadatosUI();
   actualizarTodasLasListas();
+  actualizarTagsAnillos();
+  actualizarFiltrosEjesUI();
   actualizarMapa();
 }
 
@@ -1447,17 +1367,9 @@ function formatFecha(iso) {
   return d.toLocaleDateString('es-CO', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
 
-// =============================================================
-//  GENERACIÓN DE IDS
-// =============================================================
-
 function generarId(prefijo) {
   return prefijo + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
 }
-
-// =============================================================
-//  PESTAÑAS
-// =============================================================
 
 document.querySelectorAll('.tab').forEach(tab => {
   tab.addEventListener('click', () => {
@@ -1469,15 +1381,12 @@ document.querySelectorAll('.tab').forEach(tab => {
   });
 });
 
-// =============================================================
-//  EJES Y RELACIONES (checkboxes en formularios)
-// =============================================================
-
 function renderizarEjes() {
   document.querySelectorAll('.checkboxes-ejes').forEach(cont => {
     cont.innerHTML = EJES.map(e => `
       <label class="checkbox-item">
         <input type="checkbox" value="${e.id}" data-eje>
+        <span class="punto-eje" style="background:${e.color}"></span>
         ${e.label}
       </label>
     `).join('');
@@ -1490,9 +1399,8 @@ function renderizarEjes() {
 }
 
 function renderizarRelacionables(formTipo) {
-  // Devuelve HTML de checkboxes con TODOS los items (excepto el que se está editando)
   const todosItems = obtenerTodosLosItems().filter(it => it.id !== editandoId);
-  const cont = document.querySelector(`.checkboxes-relaciones[data-form="${formTipo}"]`);
+  const cont = document.querySelector('.checkboxes-relaciones[data-form="' + formTipo + '"]');
   if (!cont) return;
   if (todosItems.length === 0) {
     cont.innerHTML = '<em style="font-family: var(--serif); font-style: italic; color: var(--tinta-suave); font-size: 12px;">Aún no hay otros elementos para relacionar.</em>';
@@ -1515,7 +1423,7 @@ function obtenerTodosLosItems() {
   const todos = [];
   ['ideas', 'hipotesis', 'preguntas', 'apuntes', 'contradicciones', 'opuestas', 'citas'].forEach(col => {
     estado[col].forEach(it => {
-      todos.push({ id: it.id, tipo: col, label: it.contenido || it.tipo, item: it });
+      todos.push({ id: it.id, tipo: col, item: it });
     });
   });
   return todos;
@@ -1529,18 +1437,14 @@ function etiquetaCorta(item) {
     ideas: 'IDEA', hipotesis: 'HIP', preguntas: 'PREG', apuntes: 'APN',
     contradicciones: 'CONTR', opuestas: 'OP', citas: 'CITA'
   };
-  return `<span style="font-family:var(--mono); font-size:9px; color:var(--tinta-suave); margin-right:4px">${prefijos[item.tipo] || ''}</span>${texto}${sufijo}`;
+  return '<span style="font-family:var(--mono); font-size:9px; color:var(--tinta-suave); margin-right:4px">' +
+    (prefijos[item.tipo] || '') + '</span>' + escaparHTML(texto) + sufijo;
 }
-
-// =============================================================
-//  ABRIR / CERRAR FORMULARIOS
-// =============================================================
 
 function abrirForm(formId) {
   document.querySelectorAll('.form-nuevo').forEach(f => f.classList.remove('abierto'));
   document.getElementById(formId).classList.add('abierto');
   editandoId = null;
-  // Limpiar campos
   const form = document.getElementById(formId);
   form.querySelectorAll('input[type="text"], textarea').forEach(i => i.value = '');
   form.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
@@ -1548,7 +1452,6 @@ function abrirForm(formId) {
     c.classList.remove('activo');
     const inp = c.querySelector('input'); if (inp) inp.checked = false;
   });
-  // Renderizar relacionables del tipo correcto
   const tipo = formId.replace('form-', '');
   renderizarRelacionables(tipo);
 }
@@ -1559,37 +1462,31 @@ function cerrarForm(formId) {
 }
 
 function obtenerEjesSeleccionados(formTipo) {
-  const cont = document.querySelector(`.checkboxes-ejes[data-form="${formTipo}"]`);
+  const cont = document.querySelector('.checkboxes-ejes[data-form="' + formTipo + '"]');
   if (!cont) return [];
   return Array.from(cont.querySelectorAll('input:checked')).map(i => i.value);
 }
 
 function obtenerRelacionesSeleccionadas(formTipo) {
-  const cont = document.querySelector(`.checkboxes-relaciones[data-form="${formTipo}"]`);
+  const cont = document.querySelector('.checkboxes-relaciones[data-form="' + formTipo + '"]');
   if (!cont) return [];
   return Array.from(cont.querySelectorAll('input:checked')).map(i => i.value);
 }
 
-// =============================================================
-//  GUARDAR ITEMS GENÉRICOS
-// =============================================================
-
 function guardarItem(tipo) {
   const map = {
-    'idea': { coleccion: 'ideas', form: 'form-idea', contenido: 'idea-contenido' },
-    'hipotesis': { coleccion: 'hipotesis', form: 'form-hipotesis', contenido: 'hipotesis-contenido' },
-    'pregunta': { coleccion: 'preguntas', form: 'form-pregunta', contenido: 'pregunta-contenido' },
-    'apunte': { coleccion: 'apuntes', form: 'form-apunte', contenido: 'apunte-contenido' },
-    'contradiccion': { coleccion: 'contradicciones', form: 'form-contradiccion', contenido: 'contradiccion-contenido' },
-    'opuesta': { coleccion: 'opuestas', form: 'form-opuesta', contenido: 'opuesta-contenido' }
+    'idea':         { coleccion: 'ideas',           form: 'form-idea',          contenido: 'idea-contenido' },
+    'hipotesis':    { coleccion: 'hipotesis',       form: 'form-hipotesis',     contenido: 'hipotesis-contenido' },
+    'pregunta':     { coleccion: 'preguntas',       form: 'form-pregunta',      contenido: 'pregunta-contenido' },
+    'apunte':       { coleccion: 'apuntes',         form: 'form-apunte',        contenido: 'apunte-contenido' },
+    'contradiccion':{ coleccion: 'contradicciones', form: 'form-contradiccion', contenido: 'contradiccion-contenido' },
+    'opuesta':      { coleccion: 'opuestas',        form: 'form-opuesta',       contenido: 'opuesta-contenido' }
   };
   const cfg = map[tipo];
   const contenido = document.getElementById(cfg.contenido).value.trim();
   if (!contenido) { alert('El contenido no puede estar vacío.'); return; }
-
   const ejes = obtenerEjesSeleccionados(tipo);
   const rels = obtenerRelacionesSeleccionadas(tipo);
-
   let item;
   if (tipo === 'idea') {
     const subTipo = document.getElementById('idea-tipo').value;
@@ -1597,14 +1494,12 @@ function guardarItem(tipo) {
   } else {
     item = { id: editandoId || generarId(tipo), contenido, ejes, rels };
   }
-
   if (editandoId) {
     const idx = estado[cfg.coleccion].findIndex(i => i.id === editandoId);
     if (idx >= 0) estado[cfg.coleccion][idx] = item;
   } else {
     estado[cfg.coleccion].push(item);
   }
-
   cerrarForm(cfg.form);
   guardarEstado();
   actualizarTodasLasListas();
@@ -1618,35 +1513,23 @@ function guardarCita() {
   const obra = document.getElementById('cita-obra').value.trim();
   const ejes = obtenerEjesSeleccionados('cita');
   const rels = obtenerRelacionesSeleccionadas('cita');
-
-  const cita = {
-    id: editandoId || generarId('cita'),
-    contenido, autor, obra, ejes, rels
-  };
-
+  const cita = { id: editandoId || generarId('cita'), contenido, autor, obra, ejes, rels };
   if (editandoId) {
     const idx = estado.citas.findIndex(c => c.id === editandoId);
     if (idx >= 0) estado.citas[idx] = cita;
   } else {
     estado.citas.push(cita);
   }
-
   cerrarForm('form-cita');
   guardarEstado();
   actualizarTodasLasListas();
-
-  // Detección automática de relaciones léxicas
   abrirModalRelacionesCita(cita);
 }
-
-// =============================================================
-//  DETECCIÓN LÉXICA DE RELACIONES (cita ↔ resto)
-// =============================================================
 
 function tokenizar(texto) {
   return (texto || '').toLowerCase()
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^\w\sáéíóúñ]/g, ' ')
+    .replace(/[^\w\s]/g, ' ')
     .split(/\s+/)
     .filter(w => w.length >= 4);
 }
@@ -1654,37 +1537,26 @@ function tokenizar(texto) {
 const PALABRAS_VACIAS = new Set([
   'para','pero','porque','desde','hasta','donde','cuando','sobre','entre','mientras',
   'aunque','sino','como','cada','todos','todas','algun','alguna','algunos','algunas',
-  'mismo','misma','este','esta','estos','estas','aquel','aquella','muy','mas','menos',
-  'tambien','solo','siempre','nunca','toda','todo','tanto','tanta','sera','fueron',
-  'debe','puede','pueden','debe','tener','hace','hacer','hecho','dice','decir','dicho'
+  'mismo','misma','este','esta','estos','estas','aquel','aquella','aquello','aquellos',
+  'aquellas','muy','mas','menos','tambien','solo','siempre','nunca','toda','todo',
+  'tanto','tanta','sera','fueron','debe','puede','pueden','tener','hace','hacer',
+  'hecho','dice','decir','dicho','ante','bajo','contra','durante','segun','tras'
 ]);
 
 function detectarRelacionesLexicas(textoCita) {
   const tokensCita = new Set(tokenizar(textoCita).filter(t => !PALABRAS_VACIAS.has(t)));
   if (tokensCita.size === 0) return [];
-
   const candidatos = [];
-  // Palabras del mapa
   estado.palabrasAnillos.forEach(p => {
-    const tokensTexto = tokenizar(p.texto).filter(t => !PALABRAS_VACIAS.has(t));
-    const coincidencias = tokensTexto.filter(t => tokensCita.has(t));
-    if (coincidencias.length > 0) {
-      candidatos.push({ id: p.id, tipo: 'palabra-anillo', label: `"${p.texto}" (anillo ${p.anillo})`, score: coincidencias.length });
-    }
+    const tokens = tokenizar(p.texto).filter(t => !PALABRAS_VACIAS.has(t));
+    const coinc = tokens.filter(t => tokensCita.has(t));
+    if (coinc.length > 0) candidatos.push({ id: p.id, tipo: 'palabra-anillo', score: coinc.length });
   });
-  // Otros elementos
   ['hipotesis', 'preguntas', 'ideas', 'apuntes', 'contradicciones', 'opuestas'].forEach(col => {
     estado[col].forEach(it => {
-      const tokensTexto = tokenizar(it.contenido).filter(t => !PALABRAS_VACIAS.has(t));
-      const coincidencias = tokensTexto.filter(t => tokensCita.has(t));
-      if (coincidencias.length > 0) {
-        candidatos.push({
-          id: it.id, tipo: col,
-          label: `[${nombreColeccion(col)}] ${(it.contenido || '').slice(0, 60)}…`,
-          score: coincidencias.length,
-          coincidencias
-        });
-      }
+      const tokens = tokenizar(it.contenido).filter(t => !PALABRAS_VACIAS.has(t));
+      const coinc = tokens.filter(t => tokensCita.has(t));
+      if (coinc.length > 0) candidatos.push({ id: it.id, tipo: col, score: coinc.length });
     });
   });
   return candidatos.sort((a,b) => b.score - a.score);
@@ -1707,7 +1579,7 @@ function abrirModalRelacionesCita(cita) {
   if (candidatos.length === 0) {
     sugDiv.innerHTML = 'No se detectaron coincidencias léxicas automáticas. Puedes marcar relaciones manualmente abajo.';
   } else {
-    sugDiv.innerHTML = `Se detectaron <strong>${candidatos.length}</strong> coincidencia(s). Las más fuertes están preseleccionadas.`;
+    sugDiv.innerHTML = 'Se detectaron <strong>' + candidatos.length + '</strong> coincidencia(s). Las más fuertes están preseleccionadas.';
   }
 
   const todos = obtenerTodosLosItems().filter(t => t.id !== cita.id);
@@ -1715,27 +1587,23 @@ function abrirModalRelacionesCita(cita) {
 
   let html = '<div style="display:flex; flex-direction:column; gap:6px; max-height:300px; overflow-y:auto; padding:10px; border:1px solid var(--linea); background: var(--crema-claro); margin-bottom: 10px;">';
 
-  // Palabras del mapa
   palabrasMapa.forEach(p => {
-    const enCandidatos = candidatos.find(c => c.id === p.id);
-    const yaRelacionada = (cita.rels || []).includes(p.id);
-    const checked = (enCandidatos || yaRelacionada) ? 'checked' : '';
-    html += `<label class="checkbox-item ${checked ? 'activo' : ''}" style="font-family: var(--serif); text-transform: none; letter-spacing: 0;">
-      <input type="checkbox" value="${p.id}" data-cita-rel ${checked}>
-      <span style="font-family:var(--mono); font-size:9px; color:var(--tinta-suave); margin-right:6px">MAPA · A${p.anillo}</span>
-      ${p.texto}
-    </label>`;
+    const enCand = candidatos.find(c => c.id === p.id);
+    const yaRel = (cita.rels || []).includes(p.id);
+    const checked = (enCand || yaRel) ? 'checked' : '';
+    html += '<label class="checkbox-item ' + (checked ? 'activo' : '') + '" style="font-family: var(--serif); text-transform: none; letter-spacing: 0;">' +
+      '<input type="checkbox" value="' + p.id + '" data-cita-rel ' + checked + '>' +
+      '<span style="font-family:var(--mono); font-size:9px; color:var(--tinta-suave); margin-right:6px">MAPA · A' + p.anillo + '</span>' +
+      escaparHTML(p.texto) + '</label>';
   });
 
-  // Otros items
   todos.forEach(it => {
-    const enCandidatos = candidatos.find(c => c.id === it.id);
-    const yaRelacionada = (cita.rels || []).includes(it.id);
-    const checked = (enCandidatos || yaRelacionada) ? 'checked' : '';
-    html += `<label class="checkbox-item ${checked ? 'activo' : ''}" style="font-family: var(--serif); text-transform: none; letter-spacing: 0;">
-      <input type="checkbox" value="${it.id}" data-cita-rel ${checked}>
-      ${etiquetaCorta(it)}
-    </label>`;
+    const enCand = candidatos.find(c => c.id === it.id);
+    const yaRel = (cita.rels || []).includes(it.id);
+    const checked = (enCand || yaRel) ? 'checked' : '';
+    html += '<label class="checkbox-item ' + (checked ? 'activo' : '') + '" style="font-family: var(--serif); text-transform: none; letter-spacing: 0;">' +
+      '<input type="checkbox" value="' + it.id + '" data-cita-rel ' + checked + '>' +
+      etiquetaCorta(it) + '</label>';
   });
 
   html += '</div>';
@@ -1757,71 +1625,56 @@ function cerrarModal() {
 
 function confirmarRelacionesCita() {
   if (!citaPendienteRelaciones) { cerrarModal(); return; }
-  const seleccionadas = Array.from(document.querySelectorAll('#modal-rel-contenido input:checked')).map(i => i.value);
+  const sel = Array.from(document.querySelectorAll('#modal-rel-contenido input:checked')).map(i => i.value);
   const cita = estado.citas.find(c => c.id === citaPendienteRelaciones.id);
-  if (cita) {
-    cita.rels = seleccionadas;
-  }
+  if (cita) cita.rels = sel;
   cerrarModal();
   guardarEstado();
   actualizarTodasLasListas();
 }
 
-// =============================================================
-//  PALABRAS DE ANILLOS
-// =============================================================
-
-function agregarPalabraAnillo() {
-  const input = document.getElementById('nuevo-anillo-palabra');
-  const num = parseInt(document.getElementById('nuevo-anillo-num').value);
+function agregarPalabraAnillo(num) {
+  const input = document.querySelector('input[data-anillo-input="' + num + '"]');
   const texto = input.value.trim();
   if (!texto) return;
-  estado.palabrasAnillos.push({
-    id: generarId('palab'),
-    texto,
-    anillo: num
-  });
+  estado.palabrasAnillos.push({ id: generarId('palab'), texto, anillo: num });
   input.value = '';
+  input.focus();
   guardarEstado();
+  actualizarTagsAnillos();
   actualizarMapa();
-  actualizarListaAnillos();
 }
 
 function eliminarPalabraAnillo(id) {
   estado.palabrasAnillos = estado.palabrasAnillos.filter(p => p.id !== id);
+  ['ideas','hipotesis','preguntas','apuntes','contradicciones','opuestas','citas'].forEach(col => {
+    estado[col].forEach(it => {
+      if (it.rels) it.rels = it.rels.filter(r => r !== id);
+    });
+  });
   guardarEstado();
+  actualizarTagsAnillos();
   actualizarMapa();
-  actualizarListaAnillos();
+  actualizarTodasLasListas();
 }
 
-function actualizarListaAnillos() {
-  const cont = document.getElementById('lista-anillos');
-  if (!cont) return;
-  if (estado.palabrasAnillos.length === 0) {
-    cont.innerHTML = '<div style="font-family: var(--mono); font-size: 10px; color: var(--tinta-suave); font-style: italic;">Sin palabras agregadas.</div>';
-    return;
-  }
-  const porAnillo = [1,2,3,4].map(n => ({
-    anillo: n,
-    palabras: estado.palabrasAnillos.filter(p => p.anillo === n)
-  }));
-  cont.innerHTML = porAnillo.map(g => {
-    if (g.palabras.length === 0) return '';
-    return `<div style="margin-bottom: 6px; font-family: var(--mono); font-size: 9px; color: var(--tinta-suave); text-transform: uppercase; letter-spacing: 0.1em;">A${g.anillo} · ${estado.anillos[g.anillo]}</div>
-    <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px;">
-      ${g.palabras.map(p => `
-        <span style="font-family: var(--serif); font-size: 12px; padding: 2px 8px; background: var(--crema); border: 1px solid var(--linea); display: inline-flex; align-items: center; gap: 6px;">
-          ${p.texto}
-          <button onclick="eliminarPalabraAnillo('${p.id}')" style="font-family: var(--mono); font-size: 11px; color: var(--tinta-suave); cursor:pointer; background:none; border:none; padding: 0;" title="Eliminar">×</button>
-        </span>
-      `).join('')}
-    </div>`;
-  }).join('');
+function actualizarTagsAnillos() {
+  [1, 2, 3].forEach(num => {
+    const cont = document.getElementById('tags-anillo-' + num);
+    if (!cont) return;
+    const palabras = estado.palabrasAnillos.filter(p => p.anillo === num);
+    if (palabras.length === 0) {
+      cont.innerHTML = '<div class="anillo-tags-vacio">Aún no hay palabras en este anillo.</div>';
+      return;
+    }
+    cont.innerHTML = palabras.map(p =>
+      '<span class="tag-palabra">' +
+        escaparHTML(p.texto) +
+        '<button class="tag-cerrar" onclick="eliminarPalabraAnillo(\'' + p.id + '\')" title="Eliminar del anillo">×</button>' +
+      '</span>'
+    ).join('');
+  });
 }
-
-// =============================================================
-//  RENDERIZAR LISTAS DE ITEMS
-// =============================================================
 
 function actualizarTodasLasListas() {
   renderizarLista('ideas', 'lista-ideas', renderItemIdea);
@@ -1833,8 +1686,6 @@ function actualizarTodasLasListas() {
   renderizarLista('citas', 'lista-citas', renderItemCita);
   renderizarLista('bibliografia', 'lista-bibliografia', renderItemBib);
   actualizarConteos();
-  actualizarListaAnillos();
-  actualizarPanelAsignar();
 }
 
 function renderizarLista(coleccion, contId, renderFn) {
@@ -1842,25 +1693,23 @@ function renderizarLista(coleccion, contId, renderFn) {
   if (!cont) return;
   const items = estado[coleccion];
   if (items.length === 0) {
-    cont.innerHTML = `<div class="item-vacio">Aún no hay elementos en esta sección.</div>`;
+    cont.innerHTML = '<div class="item-vacio">Aún no hay elementos en esta sección.</div>';
     return;
   }
   cont.innerHTML = items.map(renderFn).join('');
 }
 
 function renderItemIdea(it) {
-  const tipoClase = it.tipo;
   const tipoLabel = it.tipo === 'idea-central' ? 'Idea central' : 'Idea secundaria';
-  return `<div class="item tipo-${tipoClase}" data-id="${it.id}">
-    <div class="item-id">${tipoLabel} · ${it.id.slice(-6)}</div>
-    <div class="item-contenido">${escaparHTML(it.contenido)}</div>
-    ${renderEjes(it.ejes)}
-    ${renderRels(it.rels)}
-    <div class="item-acciones">
-      <button class="item-accion" onclick="editarItem('idea','${it.id}')">Editar</button>
-      <button class="item-accion" onclick="eliminarItem('ideas','${it.id}')">Eliminar</button>
-    </div>
-  </div>`;
+  return '<div class="item tipo-' + it.tipo + '" data-id="' + it.id + '">' +
+    '<div class="item-id">' + tipoLabel + ' · ' + it.id.slice(-6) + '</div>' +
+    '<div class="item-contenido">' + escaparHTML(it.contenido) + '</div>' +
+    renderEjes(it.ejes) +
+    renderRels(it.rels) +
+    '<div class="item-acciones">' +
+      '<button class="item-accion" onclick="editarItem(\'idea\',\'' + it.id + '\')">Editar</button>' +
+      '<button class="item-accion" onclick="eliminarItem(\'ideas\',\'' + it.id + '\')">Eliminar</button>' +
+    '</div></div>';
 }
 
 function renderItemSimple(tipoCSS) {
@@ -1873,72 +1722,68 @@ function renderItemSimple(tipoCSS) {
   };
   const cfg = colMap[tipoCSS];
   return function(it) {
-    return `<div class="item tipo-${tipoCSS}" data-id="${it.id}">
-      <div class="item-id">${it.id.slice(-6)}</div>
-      <div class="item-contenido">${escaparHTML(it.contenido)}</div>
-      ${renderEjes(it.ejes)}
-      ${renderRels(it.rels)}
-      <div class="item-acciones">
-        <button class="item-accion" onclick="editarItem('${cfg.form}','${it.id}')">Editar</button>
-        <button class="item-accion" onclick="eliminarItem('${cfg.col}','${it.id}')">Eliminar</button>
-      </div>
-    </div>`;
+    return '<div class="item tipo-' + tipoCSS + '" data-id="' + it.id + '">' +
+      '<div class="item-id">' + it.id.slice(-6) + '</div>' +
+      '<div class="item-contenido">' + escaparHTML(it.contenido) + '</div>' +
+      renderEjes(it.ejes) +
+      renderRels(it.rels) +
+      '<div class="item-acciones">' +
+        '<button class="item-accion" onclick="editarItem(\'' + cfg.form + '\',\'' + it.id + '\')">Editar</button>' +
+        '<button class="item-accion" onclick="eliminarItem(\'' + cfg.col + '\',\'' + it.id + '\')">Eliminar</button>' +
+      '</div></div>';
   };
 }
 
 function renderItemCita(it) {
   const fuente = [it.autor, it.obra].filter(Boolean).join(', ');
-  return `<div class="item tipo-cita" data-id="${it.id}">
-    <div class="item-id">Cita · ${it.id.slice(-6)}</div>
-    <div class="item-contenido">«${escaparHTML(it.contenido)}»</div>
-    ${fuente ? `<div class="item-cita-fuente">— ${escaparHTML(fuente)}</div>` : ''}
-    ${renderEjes(it.ejes)}
-    ${renderRels(it.rels)}
-    <div class="item-acciones">
-      <button class="item-accion" onclick="reabrirModalCita('${it.id}')">Relaciones</button>
-      <button class="item-accion" onclick="editarItem('cita','${it.id}')">Editar</button>
-      <button class="item-accion" onclick="eliminarItem('citas','${it.id}')">Eliminar</button>
-    </div>
-  </div>`;
+  return '<div class="item tipo-cita" data-id="' + it.id + '">' +
+    '<div class="item-id">Cita · ' + it.id.slice(-6) + '</div>' +
+    '<div class="item-contenido">«' + escaparHTML(it.contenido) + '»</div>' +
+    (fuente ? '<div class="item-cita-fuente">— ' + escaparHTML(fuente) + '</div>' : '') +
+    renderEjes(it.ejes) +
+    renderRels(it.rels) +
+    '<div class="item-acciones">' +
+      '<button class="item-accion" onclick="reabrirModalCita(\'' + it.id + '\')">Relaciones</button>' +
+      '<button class="item-accion" onclick="editarItem(\'cita\',\'' + it.id + '\')">Editar</button>' +
+      '<button class="item-accion" onclick="eliminarItem(\'citas\',\'' + it.id + '\')">Eliminar</button>' +
+    '</div></div>';
 }
 
 function renderItemBib(it) {
-  return `<div class="bib-item" data-id="${it.id}">
-    ${escaparHTML(it.apa || '(sin formato)')}
-    <div class="bib-item-acciones">
-      <button class="item-accion" onclick="editarBib('${it.id}')">Editar</button>
-      <button class="item-accion" onclick="eliminarItem('bibliografia','${it.id}')">Eliminar</button>
-    </div>
-  </div>`;
+  return '<div class="bib-item" data-id="' + it.id + '">' +
+    formatearMarkdownAPA(it.apa || '(sin formato)') +
+    '<div class="bib-item-acciones">' +
+      '<button class="item-accion" onclick="editarBib(\'' + it.id + '\')">Editar</button>' +
+      '<button class="item-accion" onclick="eliminarItem(\'bibliografia\',\'' + it.id + '\')">Eliminar</button>' +
+    '</div></div>';
 }
 
 function renderEjes(ejes) {
   if (!ejes || ejes.length === 0) return '';
-  return `<div style="margin-top:6px">${ejes.map(eId => {
+  return '<div style="margin-top:6px">' + ejes.map(eId => {
     const e = EJES.find(x => x.id === eId);
-    return e ? `<span class="item-eje">${e.label}</span>` : '';
-  }).join('')}</div>`;
+    return e ? '<span class="item-eje" data-eje="' + e.id + '">' + e.label + '</span>' : '';
+  }).join('') + '</div>';
 }
 
 function renderRels(rels) {
   if (!rels || rels.length === 0) return '';
   const todos = obtenerTodosLosItems();
   const palabrasAnillos = estado.palabrasAnillos;
-
   const tags = rels.map(rid => {
     const item = todos.find(t => t.id === rid);
     if (item) {
       const texto = (item.item.contenido || '').slice(0, 40);
-      return `<span class="rel-tag">${nombreColeccion(item.tipo)}: ${escaparHTML(texto)}…</span>`;
+      return '<span class="rel-tag">' + nombreColeccion(item.tipo) + ': ' + escaparHTML(texto) + '…</span>';
     }
     const palabra = palabrasAnillos.find(p => p.id === rid);
     if (palabra) {
-      return `<span class="rel-tag">Mapa A${palabra.anillo}: ${escaparHTML(palabra.texto)}</span>`;
+      return '<span class="rel-tag">Mapa A' + palabra.anillo + ': ' + escaparHTML(palabra.texto) + '</span>';
     }
     return '';
   }).filter(Boolean).join('');
   if (!tags) return '';
-  return `<div class="item-relaciones">RELACIONADO CON: ${tags}</div>`;
+  return '<div class="item-relaciones">RELACIONADO CON: ' + tags + '</div>';
 }
 
 function escaparHTML(s) {
@@ -1946,8 +1791,7 @@ function escaparHTML(s) {
 }
 
 function actualizarConteos() {
-  const totalIdeas = estado.ideas.length;
-  document.getElementById('cnt-ideas').textContent = totalIdeas;
+  document.getElementById('cnt-ideas').textContent = estado.ideas.length;
   document.getElementById('cnt-hipotesis').textContent = estado.hipotesis.length;
   document.getElementById('cnt-preguntas').textContent = estado.preguntas.length;
   document.getElementById('cnt-apuntes').textContent = estado.apuntes.length;
@@ -1956,30 +1800,6 @@ function actualizarConteos() {
   document.getElementById('cnt-citas').textContent = estado.citas.length;
   document.getElementById('cnt-bib').textContent = estado.bibliografia.length;
 }
-
-function actualizarPanelAsignar() {
-  const renderLista = (col, contId) => {
-    const cont = document.getElementById(contId);
-    if (!cont) return;
-    const items = estado[col];
-    if (items.length === 0) {
-      cont.innerHTML = '<em style="font-style: italic;">Sin elementos.</em>';
-    } else {
-      cont.innerHTML = items.map(it => {
-        const texto = (it.contenido || '').slice(0, 60);
-        return `<div style="font-family: var(--serif); font-size: 12px; padding: 4px 0; border-bottom: 1px dotted var(--linea);">${escaparHTML(texto)}${(it.contenido || '').length > 60 ? '…' : ''}</div>`;
-      }).join('');
-    }
-  };
-  renderLista('hipotesis', 'lista-cuad-hipotesis');
-  renderLista('preguntas', 'lista-cuad-preguntas');
-  renderLista('contradicciones', 'lista-cuad-contradicciones');
-  renderLista('opuestas', 'lista-cuad-opuestas');
-}
-
-// =============================================================
-//  EDITAR / ELIMINAR ITEMS
-// =============================================================
 
 function editarItem(tipo, id) {
   const map = {
@@ -1996,7 +1816,7 @@ function editarItem(tipo, id) {
   if (!item) return;
   abrirForm(cfg.form);
   editandoId = id;
-
+  renderizarRelacionables(tipo);
   if (tipo === 'cita') {
     document.getElementById('cita-contenido').value = item.contenido || '';
     document.getElementById('cita-autor').value = item.autor || '';
@@ -2005,14 +1825,12 @@ function editarItem(tipo, id) {
     document.getElementById(cfg.contenido).value = item.contenido || '';
     if (tipo === 'idea') document.getElementById('idea-tipo').value = item.tipo;
   }
-  // Marcar ejes
   (item.ejes || []).forEach(eId => {
-    const inp = document.querySelector(`.checkboxes-ejes[data-form="${tipo}"] input[value="${eId}"]`);
+    const inp = document.querySelector('.checkboxes-ejes[data-form="' + tipo + '"] input[value="' + eId + '"]');
     if (inp) { inp.checked = true; inp.closest('.checkbox-item').classList.add('activo'); }
   });
-  // Marcar relaciones
   (item.rels || []).forEach(rId => {
-    const inp = document.querySelector(`.checkboxes-relaciones[data-form="${tipo}"] input[value="${rId}"]`);
+    const inp = document.querySelector('.checkboxes-relaciones[data-form="' + tipo + '"] input[value="' + rId + '"]');
     if (inp) { inp.checked = true; inp.closest('.checkbox-item').classList.add('activo'); }
   });
 }
@@ -2020,7 +1838,6 @@ function editarItem(tipo, id) {
 function eliminarItem(coleccion, id) {
   if (!confirm('¿Eliminar este elemento? Esta acción no se puede deshacer.')) return;
   estado[coleccion] = estado[coleccion].filter(i => i.id !== id);
-  // Limpiar referencias en relaciones de otros items
   ['ideas','hipotesis','preguntas','apuntes','contradicciones','opuestas','citas'].forEach(col => {
     estado[col].forEach(it => {
       if (it.rels) it.rels = it.rels.filter(r => r !== id);
@@ -2043,8 +1860,7 @@ function limpiarSeccion(seccion) {
     'contradicciones': 'todas las contradicciones', 'opuestas': 'todas las palabras opuestas',
     'citas': 'todas las citas', 'bibliografia': 'toda la bibliografía'
   };
-  if (!confirm(`¿Eliminar ${nombres[seccion]}? Esta acción no se puede deshacer.`)) return;
-  // Recoger ids antes de borrar para limpiar relaciones
+  if (!confirm('¿Eliminar ' + nombres[seccion] + '? Esta acción no se puede deshacer.')) return;
   const idsBorrados = estado[seccion].map(i => i.id);
   estado[seccion] = [];
   ['ideas','hipotesis','preguntas','apuntes','contradicciones','opuestas','citas'].forEach(col => {
@@ -2057,137 +1873,149 @@ function limpiarSeccion(seccion) {
   actualizarMapa();
 }
 
-// =============================================================
-//  MAPA SEMÁNTICO (SVG)
-// =============================================================
+function alternarFiltroEje(ejeId) {
+  if (!estado.filtrosEjes) estado.filtrosEjes = [];
+  const idx = estado.filtrosEjes.indexOf(ejeId);
+  if (idx >= 0) estado.filtrosEjes.splice(idx, 1);
+  else estado.filtrosEjes.push(ejeId);
+  guardarEstado();
+  actualizarFiltrosEjesUI();
+  actualizarMapa();
+}
+
+function limpiarFiltrosEjes() {
+  estado.filtrosEjes = [];
+  guardarEstado();
+  actualizarFiltrosEjesUI();
+  actualizarMapa();
+}
+
+function actualizarFiltrosEjesUI() {
+  const filtros = estado.filtrosEjes || [];
+  document.querySelectorAll('.filtro-eje').forEach(btn => {
+    btn.classList.toggle('activo', filtros.includes(btn.dataset.eje));
+  });
+  document.getElementById('btn-limpiar-filtros').style.display = filtros.length > 0 ? 'inline-block' : 'none';
+}
 
 function actualizarMapa() {
-  guardarEstado();
   const svg = document.getElementById('svg-mapa');
+  if (!svg) return;
   const W = 800, H = 800, cx = W/2, cy = H/2;
+  const rTema = 65, rA1 = 140, rA2 = 220, rA3 = 310;
+  const colA1 = '#d4a574', colA2 = '#b8895a', colA3 = '#9c6f42';
+  const filtros = estado.filtrosEjes || [];
+  const hayFiltro = filtros.length > 0;
+  const pasaFiltro = (ejes) => {
+    if (!hayFiltro) return true;
+    if (!ejes || ejes.length === 0) return false;
+    return ejes.some(e => filtros.includes(e));
+  };
 
-  // Radios de los anillos (de centro hacia afuera)
-  const rTema = 60;
-  const rA1 = 130; // anillo 1 (palabras relacionadas)
-  const rA2 = 200; // anillo 2 (sinónimos)
-  const rA3 = 280; // anillo 3 (proximidad semántica)
-  const rA4 = 360; // anillo 4 (lo que se dice)
-
-  // Colores por anillo (gradación crema → siena)
-  const colA1 = '#d4a574'; // oro claro
-  const colA2 = '#c9a26b'; // oro medio
-  const colA3 = '#b8895a'; // siena claro
-  const colA4 = '#a76d44'; // siena
-
-  let svgContent = '';
-
-  // === Cuadrantes de fondo ===
+  let s = '';
   const cuadW = 380;
-  // Superior izquierdo: Contradicciones (verde-amarillo apagado)
-  svgContent += `<rect class="cuadrante-bg" x="0" y="0" width="${cuadW}" height="${cuadW}" fill="#c4a849"/>`;
-  // Superior derecho: Hipótesis (lila apagado)
-  svgContent += `<rect class="cuadrante-bg" x="${cuadW + 40}" y="0" width="${cuadW}" height="${cuadW}" fill="#9b7eb8"/>`;
-  // Inferior izquierdo: Palabras opuestas (rosa apagado)
-  svgContent += `<rect class="cuadrante-bg" x="0" y="${cuadW + 40}" width="${cuadW}" height="${cuadW}" fill="#c47a8e"/>`;
-  // Inferior derecho: Preguntas (terracota)
-  svgContent += `<rect class="cuadrante-bg" x="${cuadW + 40}" y="${cuadW + 40}" width="${cuadW}" height="${cuadW}" fill="#b8754a"/>`;
+  s += '<rect class="cuadrante-bg" x="0" y="0" width="' + cuadW + '" height="' + cuadW + '" fill="#c4a849"/>';
+  s += '<rect class="cuadrante-bg" x="' + (cuadW + 40) + '" y="0" width="' + cuadW + '" height="' + cuadW + '" fill="#9b7eb8"/>';
+  s += '<rect class="cuadrante-bg" x="0" y="' + (cuadW + 40) + '" width="' + cuadW + '" height="' + cuadW + '" fill="#c47a8e"/>';
+  s += '<rect class="cuadrante-bg" x="' + (cuadW + 40) + '" y="' + (cuadW + 40) + '" width="' + cuadW + '" height="' + cuadW + '" fill="#b8754a"/>';
 
-  // Títulos de cuadrantes
-  svgContent += `<text class="cuadrante-titulo" x="20" y="32">Contradicciones</text>`;
-  svgContent += `<text class="cuadrante-titulo" x="${W - 20}" y="32" text-anchor="end">Hipótesis</text>`;
-  svgContent += `<text class="cuadrante-titulo" x="20" y="${H - 20}">Palabras opuestas</text>`;
-  svgContent += `<text class="cuadrante-titulo" x="${W - 20}" y="${H - 20}" text-anchor="end">Preguntas</text>`;
+  s += '<text class="cuadrante-titulo" x="20" y="32">Contradicciones</text>';
+  s += '<text class="cuadrante-titulo" x="' + (W - 20) + '" y="32" text-anchor="end">Hipótesis</text>';
+  s += '<text class="cuadrante-titulo" x="20" y="' + (H - 20) + '">Palabras opuestas</text>';
+  s += '<text class="cuadrante-titulo" x="' + (W - 20) + '" y="' + (H - 20) + '" text-anchor="end">Preguntas</text>';
 
-  // === Anillos concéntricos (de fuera hacia adentro para que se vean apilados) ===
-  svgContent += `<circle cx="${cx}" cy="${cy}" r="${rA4}" fill="${colA4}" stroke="none"/>`;
-  svgContent += `<circle cx="${cx}" cy="${cy}" r="${rA3}" fill="${colA3}" stroke="none"/>`;
-  svgContent += `<circle cx="${cx}" cy="${cy}" r="${rA2}" fill="${colA2}" stroke="none"/>`;
-  svgContent += `<circle cx="${cx}" cy="${cy}" r="${rA1}" fill="${colA1}" stroke="none"/>`;
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rA3 + '" fill="' + colA3 + '" stroke="none"/>';
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rA2 + '" fill="' + colA2 + '" stroke="none"/>';
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rA1 + '" fill="' + colA1 + '" stroke="none"/>';
 
-  // Etiquetas de anillos (en la parte superior de cada anillo)
-  const a1Label = document.getElementById('anillo-1').value || 'Anillo 1';
-  const a2Label = document.getElementById('anillo-2').value || 'Anillo 2';
-  const a3Label = document.getElementById('anillo-3').value || 'Anillo 3';
-  const a4Label = document.getElementById('anillo-4').value || 'Anillo 4';
-  svgContent += `<text class="anillo-etiqueta" x="${cx}" y="${cy - rA1 + 16}" text-anchor="middle">${escaparHTML(a1Label)}</text>`;
-  svgContent += `<text class="anillo-etiqueta" x="${cx}" y="${cy - rA2 + 16}" text-anchor="middle">${escaparHTML(a2Label)}</text>`;
-  svgContent += `<text class="anillo-etiqueta" x="${cx}" y="${cy - rA3 + 16}" text-anchor="middle">${escaparHTML(a3Label)}</text>`;
-  svgContent += `<text class="anillo-etiqueta" x="${cx}" y="${cy - rA4 + 16}" text-anchor="middle">${escaparHTML(a4Label)}</text>`;
+  s += '<text class="anillo-etiqueta" x="' + cx + '" y="' + (cy - rA1 + 16) + '" text-anchor="middle">' + escaparHTML(ANILLOS[0].titulo) + '</text>';
+  s += '<text class="anillo-etiqueta" x="' + cx + '" y="' + (cy - rA2 + 16) + '" text-anchor="middle">' + escaparHTML(ANILLOS[1].titulo) + '</text>';
+  s += '<text class="anillo-etiqueta" x="' + cx + '" y="' + (cy - rA3 + 16) + '" text-anchor="middle">' + escaparHTML(ANILLOS[2].titulo) + '</text>';
 
-  // === Tema central ===
-  svgContent += `<circle cx="${cx}" cy="${cy}" r="${rTema}" fill="#f5efe0" stroke="#2a1f15" stroke-width="2"/>`;
-  const temaTexto = document.getElementById('tema-central').value || 'TEMA';
-  // Multilínea para el tema central
-  const temaLineas = wrapText(temaTexto, 12);
-  const lineHeight = 16;
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + rTema + '" fill="#f5efe0" stroke="#2a1f15" stroke-width="2"/>';
+  const temaTexto = (document.getElementById('tema-central').value || 'TEMA').trim();
+  const temaLineas = wrapText(temaTexto, 14);
+  const lineHeight = 18;
   const startY = cy - ((temaLineas.length - 1) * lineHeight) / 2 + 5;
   temaLineas.forEach((linea, i) => {
-    svgContent += `<text x="${cx}" y="${startY + i * lineHeight}" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-style="italic" fill="#2a1f15" font-weight="600">${escaparHTML(linea)}</text>`;
+    s += '<text x="' + cx + '" y="' + (startY + i * lineHeight) + '" text-anchor="middle" font-family="Playfair Display, serif" font-size="15" font-style="italic" fill="#2a1f15" font-weight="600">' + escaparHTML(linea) + '</text>';
   });
 
-  // === Ejes discursivos (etiquetas en los bordes del círculo grande) ===
-  svgContent += `<text class="eje-titulo" x="${cx}" y="${cy - rA4 - 14}" text-anchor="middle">Lo que se dice</text>`;
-  svgContent += `<text class="eje-titulo" x="${cx}" y="${cy + rA4 + 24}" text-anchor="middle">Lo que se cree</text>`;
-  // Lateral izquierdo (vertical) — Lo que se escucha
-  svgContent += `<text class="eje-titulo" x="${cx - rA4 - 14}" y="${cy}" text-anchor="middle" transform="rotate(-90 ${cx - rA4 - 14} ${cy})">Lo que se escucha</text>`;
-  // Lateral derecho (vertical) — Lo que se siente
-  svgContent += `<text class="eje-titulo" x="${cx + rA4 + 14}" y="${cy}" text-anchor="middle" transform="rotate(90 ${cx + rA4 + 14} ${cy})">Lo que se siente</text>`;
+  s += '<text class="eje-titulo" data-eje="dice" x="' + cx + '" y="' + (cy - rA3 - 14) + '" text-anchor="middle">◆ Lo que se dice</text>';
+  s += '<text class="eje-titulo" data-eje="cree" x="' + cx + '" y="' + (cy + rA3 + 24) + '" text-anchor="middle">◆ Lo que se cree</text>';
+  s += '<text class="eje-titulo" data-eje="escucha" x="' + (cx - rA3 - 14) + '" y="' + cy + '" text-anchor="middle" transform="rotate(-90 ' + (cx - rA3 - 14) + ' ' + cy + ')">◆ Lo que se escucha</text>';
+  s += '<text class="eje-titulo" data-eje="siente" x="' + (cx + rA3 + 14) + '" y="' + cy + '" text-anchor="middle" transform="rotate(90 ' + (cx + rA3 + 14) + ' ' + cy + ')">◆ Lo que se siente</text>';
 
-  // === Nodos: palabras de los anillos ===
-  // Distribuimos las palabras en cada anillo radialmente
-  [1,2,3,4].forEach(num => {
+  const radioMedios = {
+    1: rTema + (rA1 - rTema) / 2,
+    2: rA1 + (rA2 - rA1) / 2,
+    3: rA2 + (rA3 - rA2) / 2
+  };
+  [1,2,3].forEach(num => {
     const palabras = estado.palabrasAnillos.filter(p => p.anillo === num);
-    const r = [rTema + (rA1 - rTema)/2, rTema + rA1 + (rA2 - rA1)/2 - rTema/4, rA1 + (rA2 - rA1)/2, rA2 + (rA3 - rA2)/2, rA3 + (rA4 - rA3)/2];
-    // Radio en el medio de cada anillo
-    const radioMedios = {
-      1: rTema + (rA1 - rTema) / 2,
-      2: rA1 + (rA2 - rA1) / 2,
-      3: rA2 + (rA3 - rA2) / 2,
-      4: rA3 + (rA4 - rA3) / 2
-    };
     const radio = radioMedios[num];
     palabras.forEach((p, idx) => {
       const angulo = (2 * Math.PI * idx) / Math.max(palabras.length, 1) - Math.PI / 2;
       const x = cx + radio * Math.cos(angulo);
       const y = cy + radio * Math.sin(angulo);
-      svgContent += `<g class="nodo-mapa" data-id="${p.id}">
-        <circle class="nodo-circulo" cx="${x}" cy="${y}" r="6" fill="#f5efe0" stroke="#2a1f15" stroke-width="1"/>
-        <text x="${x}" y="${y - 10}" text-anchor="middle" font-family="EB Garamond, serif" font-size="13" fill="#2a1f15">${escaparHTML(p.texto.slice(0,28))}</text>
-      </g>`;
+      const cls = hayFiltro ? 'atenuado' : '';
+      s += '<g class="nodo-mapa ' + cls + '" data-id="' + p.id + '">' +
+        '<circle cx="' + x + '" cy="' + y + '" r="6" fill="#f5efe0" stroke="#2a1f15" stroke-width="1"/>' +
+        '<text x="' + x + '" y="' + (y - 10) + '" text-anchor="middle" font-family="EB Garamond, serif" font-size="13" fill="#2a1f15">' + escaparHTML(p.texto.slice(0,28)) + '</text>' +
+        '</g>';
     });
   });
 
-  // === Nodos en cuadrantes: hipótesis (sup-der), preguntas (inf-der), contradicciones (sup-izq), opuestas (inf-izq) ===
-  const renderNodosCuadrante = (items, xBase, yBase, xMax, yMax, color) => {
+  const renderNodosCuadrante = (items, xBase, yBase, xMax, yMax, colorBase) => {
     if (items.length === 0) return '';
-    let html = '';
+    let h = '';
     const cols = Math.min(2, items.length);
-    const filas = Math.ceil(items.length / cols);
     items.forEach((it, idx) => {
       const col = idx % cols;
       const fila = Math.floor(idx / cols);
-      const x = xBase + 20 + col * ((xMax - xBase - 40) / Math.max(cols, 1)) + ((xMax - xBase - 40) / Math.max(cols, 1)) / 2;
-      const y = yBase + 60 + fila * 38;
+      const colWidth = (xMax - xBase - 40) / Math.max(cols, 1);
+      const x = xBase + 20 + col * colWidth + colWidth / 2;
+      const y = yBase + 60 + fila * 40;
       if (y > yMax - 20) return;
       const texto = (it.contenido || '').slice(0, 40);
-      html += `<g class="nodo-mapa" data-id="${it.id}">
-        <rect x="${x - 70}" y="${y - 12}" width="140" height="24" fill="${color}" stroke="#2a1f15" stroke-width="0.5" opacity="0.92"/>
-        <text x="${x}" y="${y + 4}" text-anchor="middle" font-family="EB Garamond, serif" font-size="11" fill="#2a1f15">${escaparHTML(texto)}${it.contenido.length > 40 ? '…' : ''}</text>
-      </g>`;
+      const ejes = it.ejes || [];
+      const ejesPunto = ejes.map(eId => {
+        const e = EJES.find(x => x.id === eId);
+        return e ? e.color : '#888';
+      });
+      const atenuado = !pasaFiltro(ejes) ? 'atenuado' : '';
+      let puntosEjes = '';
+      ejesPunto.forEach((color, i) => {
+        puntosEjes += '<circle cx="' + (x - 70 + 6 + i * 9) + '" cy="' + (y - 18) + '" r="3.5" fill="' + color + '" stroke="#fff" stroke-width="0.5"/>';
+      });
+      h += '<g class="nodo-mapa ' + atenuado + '" data-id="' + it.id + '">' +
+        '<rect x="' + (x - 70) + '" y="' + (y - 12) + '" width="140" height="24" fill="' + colorBase + '" stroke="#2a1f15" stroke-width="0.5" opacity="0.92"/>' +
+        '<text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-family="EB Garamond, serif" font-size="11" fill="#2a1f15">' + escaparHTML(texto) + (it.contenido.length > 40 ? '…' : '') + '</text>' +
+        puntosEjes +
+        '</g>';
     });
-    return html;
+    return h;
   };
 
-  // Sup-izquierdo (Contradicciones)
-  svgContent += renderNodosCuadrante(estado.contradicciones, 0, 0, cuadW, cuadW, '#e8d77a');
-  // Sup-derecho (Hipótesis)
-  svgContent += renderNodosCuadrante(estado.hipotesis, cuadW + 40, 0, W, cuadW, '#c9b3dd');
-  // Inf-izquierdo (Palabras opuestas)
-  svgContent += renderNodosCuadrante(estado.opuestas, 0, cuadW + 40, cuadW, H, '#dfa4b3');
-  // Inf-derecho (Preguntas)
-  svgContent += renderNodosCuadrante(estado.preguntas, cuadW + 40, cuadW + 40, W, H, '#dba078');
+  s += renderNodosCuadrante(estado.contradicciones, 0, 0, cuadW, cuadW, '#e8d77a');
+  s += renderNodosCuadrante(estado.hipotesis, cuadW + 40, 0, W, cuadW, '#c9b3dd');
+  s += renderNodosCuadrante(estado.opuestas, 0, cuadW + 40, cuadW, H, '#dfa4b3');
+  s += renderNodosCuadrante(estado.preguntas, cuadW + 40, cuadW + 40, W, H, '#dba078');
 
-  svg.innerHTML = svgContent;
+  if (hayFiltro) {
+    s += '<g><rect x="20" y="' + (H - 80) + '" width="220" height="60" fill="#f5efe0" stroke="#d4c8b0" stroke-width="0.5" opacity="0.95"/>';
+    s += '<text x="30" y="' + (H - 60) + '" font-family="DM Mono, monospace" font-size="9" fill="#4a3828" letter-spacing="1">FILTRO ACTIVO:</text>';
+    filtros.forEach((eId, i) => {
+      const e = EJES.find(x => x.id === eId);
+      if (!e) return;
+      s += '<circle cx="34" cy="' + (H - 42 + i * 12) + '" r="4" fill="' + e.color + '"/>';
+      s += '<text x="44" y="' + (H - 39 + i * 12) + '" font-family="EB Garamond, serif" font-size="11" fill="#2a1f15">' + e.label + '</text>';
+    });
+    s += '</g>';
+  }
+
+  svg.innerHTML = s;
+  guardarEstado();
 }
 
 function wrapText(texto, maxChars) {
@@ -2206,91 +2034,66 @@ function wrapText(texto, maxChars) {
   return lineas.length === 0 ? [texto] : lineas;
 }
 
-// =============================================================
-//  BIBLIOGRAFÍA APA
-// =============================================================
-
 const TIPOS_BIB = {
-  libro: {
-    label: 'Libro',
-    campos: [
-      { id: 'autores', label: 'Autores (Apellido, N. & Apellido, N.)', tipo: 'text', completo: true },
-      { id: 'anio', label: 'Año', tipo: 'text' },
-      { id: 'titulo', label: 'Título del libro', tipo: 'text', completo: true },
-      { id: 'editorial', label: 'Editorial', tipo: 'text' },
-      { id: 'edicion', label: 'Edición (opcional)', tipo: 'text' },
-      { id: 'doi', label: 'DOI o URL (opcional)', tipo: 'text', completo: true }
-    ]
-  },
-  capitulo: {
-    label: 'Capítulo de libro',
-    campos: [
-      { id: 'autores', label: 'Autores del capítulo', tipo: 'text', completo: true },
-      { id: 'anio', label: 'Año', tipo: 'text' },
-      { id: 'titulo', label: 'Título del capítulo', tipo: 'text', completo: true },
-      { id: 'editores', label: 'Editores del libro (N. Apellido)', tipo: 'text', completo: true },
-      { id: 'libro', label: 'Título del libro', tipo: 'text', completo: true },
-      { id: 'paginas', label: 'Páginas (pp. 00-00)', tipo: 'text' },
-      { id: 'editorial', label: 'Editorial', tipo: 'text' }
-    ]
-  },
-  articulo: {
-    label: 'Artículo de revista',
-    campos: [
-      { id: 'autores', label: 'Autores', tipo: 'text', completo: true },
-      { id: 'anio', label: 'Año', tipo: 'text' },
-      { id: 'titulo', label: 'Título del artículo', tipo: 'text', completo: true },
-      { id: 'revista', label: 'Nombre de la revista', tipo: 'text' },
-      { id: 'volumen', label: 'Volumen', tipo: 'text' },
-      { id: 'numero', label: 'Número (opcional)', tipo: 'text' },
-      { id: 'paginas', label: 'Páginas (00-00)', tipo: 'text' },
-      { id: 'doi', label: 'DOI (opcional)', tipo: 'text', completo: true }
-    ]
-  },
-  online: {
-    label: 'Artículo en línea',
-    campos: [
-      { id: 'autores', label: 'Autores', tipo: 'text', completo: true },
-      { id: 'fecha', label: 'Fecha (Año, día de mes)', tipo: 'text' },
-      { id: 'titulo', label: 'Título del artículo', tipo: 'text', completo: true },
-      { id: 'sitio', label: 'Nombre del sitio', tipo: 'text' },
-      { id: 'url', label: 'URL', tipo: 'text', completo: true }
-    ]
-  },
-  antologia: {
-    label: 'Texto en antología',
-    campos: [
-      { id: 'autores', label: 'Autor del texto', tipo: 'text', completo: true },
-      { id: 'anio', label: 'Año', tipo: 'text' },
-      { id: 'titulo', label: 'Título del texto', tipo: 'text', completo: true },
-      { id: 'editores', label: 'Compilador/editor de la antología', tipo: 'text', completo: true },
-      { id: 'antologia', label: 'Título de la antología', tipo: 'text', completo: true },
-      { id: 'paginas', label: 'Páginas (pp. 00-00)', tipo: 'text' },
-      { id: 'editorial', label: 'Editorial', tipo: 'text' }
-    ]
-  },
-  tesis: {
-    label: 'Tesis',
-    campos: [
-      { id: 'autores', label: 'Autor', tipo: 'text', completo: true },
-      { id: 'anio', label: 'Año', tipo: 'text' },
-      { id: 'titulo', label: 'Título de la tesis', tipo: 'text', completo: true },
-      { id: 'gradoTipo', label: 'Tipo (Tesis doctoral / Tesis de maestría)', tipo: 'text' },
-      { id: 'institucion', label: 'Institución', tipo: 'text' },
-      { id: 'url', label: 'URL (opcional)', tipo: 'text', completo: true }
-    ]
-  },
-  conferencia: {
-    label: 'Conferencia',
-    campos: [
-      { id: 'autores', label: 'Autores', tipo: 'text', completo: true },
-      { id: 'fecha', label: 'Fecha (Año, mes día-día)', tipo: 'text' },
-      { id: 'titulo', label: 'Título de la ponencia', tipo: 'text', completo: true },
-      { id: 'evento', label: 'Nombre del evento', tipo: 'text', completo: true },
-      { id: 'lugar', label: 'Ciudad, País', tipo: 'text' },
-      { id: 'url', label: 'URL (opcional)', tipo: 'text', completo: true }
-    ]
-  }
+  libro: { label: 'Libro', campos: [
+    { id: 'autores', label: 'Autores (Apellido, N. & Apellido, N.)', completo: true },
+    { id: 'anio', label: 'Año' },
+    { id: 'titulo', label: 'Título del libro', completo: true },
+    { id: 'editorial', label: 'Editorial' },
+    { id: 'edicion', label: 'Edición (opcional)' },
+    { id: 'doi', label: 'DOI o URL (opcional)', completo: true }
+  ]},
+  capitulo: { label: 'Capítulo de libro', campos: [
+    { id: 'autores', label: 'Autores del capítulo', completo: true },
+    { id: 'anio', label: 'Año' },
+    { id: 'titulo', label: 'Título del capítulo', completo: true },
+    { id: 'editores', label: 'Editores del libro (N. Apellido)', completo: true },
+    { id: 'libro', label: 'Título del libro', completo: true },
+    { id: 'paginas', label: 'Páginas (pp. 00-00)' },
+    { id: 'editorial', label: 'Editorial' }
+  ]},
+  articulo: { label: 'Artículo de revista', campos: [
+    { id: 'autores', label: 'Autores', completo: true },
+    { id: 'anio', label: 'Año' },
+    { id: 'titulo', label: 'Título del artículo', completo: true },
+    { id: 'revista', label: 'Nombre de la revista' },
+    { id: 'volumen', label: 'Volumen' },
+    { id: 'numero', label: 'Número (opcional)' },
+    { id: 'paginas', label: 'Páginas (00-00)' },
+    { id: 'doi', label: 'DOI (opcional)', completo: true }
+  ]},
+  online: { label: 'Artículo en línea', campos: [
+    { id: 'autores', label: 'Autores', completo: true },
+    { id: 'fecha', label: 'Fecha (Año, día de mes)' },
+    { id: 'titulo', label: 'Título del artículo', completo: true },
+    { id: 'sitio', label: 'Nombre del sitio' },
+    { id: 'url', label: 'URL', completo: true }
+  ]},
+  antologia: { label: 'Texto en antología', campos: [
+    { id: 'autores', label: 'Autor del texto', completo: true },
+    { id: 'anio', label: 'Año' },
+    { id: 'titulo', label: 'Título del texto', completo: true },
+    { id: 'editores', label: 'Compilador/editor de la antología', completo: true },
+    { id: 'antologia', label: 'Título de la antología', completo: true },
+    { id: 'paginas', label: 'Páginas (pp. 00-00)' },
+    { id: 'editorial', label: 'Editorial' }
+  ]},
+  tesis: { label: 'Tesis', campos: [
+    { id: 'autores', label: 'Autor', completo: true },
+    { id: 'anio', label: 'Año' },
+    { id: 'titulo', label: 'Título de la tesis', completo: true },
+    { id: 'gradoTipo', label: 'Tipo (Tesis doctoral / Tesis de maestría)' },
+    { id: 'institucion', label: 'Institución' },
+    { id: 'url', label: 'URL (opcional)', completo: true }
+  ]},
+  conferencia: { label: 'Conferencia', campos: [
+    { id: 'autores', label: 'Autores', completo: true },
+    { id: 'fecha', label: 'Fecha (Año, mes día-día)' },
+    { id: 'titulo', label: 'Título de la ponencia', completo: true },
+    { id: 'evento', label: 'Nombre del evento', completo: true },
+    { id: 'lugar', label: 'Ciudad, País' },
+    { id: 'url', label: 'URL (opcional)', completo: true }
+  ]}
 };
 
 let bibTipoActual = 'libro';
@@ -2341,36 +2144,36 @@ function recogerCamposBib() {
 
 function generarAPA(tipo, d) {
   if (tipo === 'libro') {
-    let s = `${d.autores || '[Autor]'} (${d.anio || 's. f.'}). *${d.titulo || '[Título]'}*`;
-    if (d.edicion) s += ` (${d.edicion})`;
-    s += `. ${d.editorial || '[Editorial]'}.`;
-    if (d.doi) s += ` ${d.doi}`;
+    let s = (d.autores || '[Autor]') + ' (' + (d.anio || 's. f.') + '). *' + (d.titulo || '[Título]') + '*';
+    if (d.edicion) s += ' (' + d.edicion + ')';
+    s += '. ' + (d.editorial || '[Editorial]') + '.';
+    if (d.doi) s += ' ' + d.doi;
     return s;
   }
   if (tipo === 'capitulo') {
-    return `${d.autores || '[Autor]'} (${d.anio || 's. f.'}). ${d.titulo || '[Título capítulo]'}. En ${d.editores || '[Editores]'} (Eds.), *${d.libro || '[Título libro]'}* (${d.paginas || 'pp. 00-00'}). ${d.editorial || '[Editorial]'}.`;
+    return (d.autores || '[Autor]') + ' (' + (d.anio || 's. f.') + '). ' + (d.titulo || '[Título capítulo]') + '. En ' + (d.editores || '[Editores]') + ' (Eds.), *' + (d.libro || '[Título libro]') + '* (' + (d.paginas || 'pp. 00-00') + '). ' + (d.editorial || '[Editorial]') + '.';
   }
   if (tipo === 'articulo') {
-    let s = `${d.autores || '[Autor]'} (${d.anio || 's. f.'}). ${d.titulo || '[Título]'}. *${d.revista || '[Revista]'}*, ${d.volumen || '[Vol.]'}`;
-    if (d.numero) s += `(${d.numero})`;
-    s += `, ${d.paginas || '00-00'}.`;
-    if (d.doi) s += ` ${d.doi}`;
+    let s = (d.autores || '[Autor]') + ' (' + (d.anio || 's. f.') + '). ' + (d.titulo || '[Título]') + '. *' + (d.revista || '[Revista]') + '*, ' + (d.volumen || '[Vol.]');
+    if (d.numero) s += '(' + d.numero + ')';
+    s += ', ' + (d.paginas || '00-00') + '.';
+    if (d.doi) s += ' ' + d.doi;
     return s;
   }
   if (tipo === 'online') {
-    return `${d.autores || '[Autor]'} (${d.fecha || 's. f.'}). ${d.titulo || '[Título]'}. *${d.sitio || '[Sitio]'}*. ${d.url || ''}`;
+    return (d.autores || '[Autor]') + ' (' + (d.fecha || 's. f.') + '). ' + (d.titulo || '[Título]') + '. *' + (d.sitio || '[Sitio]') + '*. ' + (d.url || '');
   }
   if (tipo === 'antologia') {
-    return `${d.autores || '[Autor]'} (${d.anio || 's. f.'}). ${d.titulo || '[Título]'}. En ${d.editores || '[Compilador]'} (Comp.), *${d.antologia || '[Antología]'}* (${d.paginas || 'pp. 00-00'}). ${d.editorial || '[Editorial]'}.`;
+    return (d.autores || '[Autor]') + ' (' + (d.anio || 's. f.') + '). ' + (d.titulo || '[Título]') + '. En ' + (d.editores || '[Compilador]') + ' (Comp.), *' + (d.antologia || '[Antología]') + '* (' + (d.paginas || 'pp. 00-00') + '). ' + (d.editorial || '[Editorial]') + '.';
   }
   if (tipo === 'tesis') {
-    let s = `${d.autores || '[Autor]'} (${d.anio || 's. f.'}). *${d.titulo || '[Título]'}* [${d.gradoTipo || 'Tesis'}, ${d.institucion || '[Institución]'}].`;
-    if (d.url) s += ` ${d.url}`;
+    let s = (d.autores || '[Autor]') + ' (' + (d.anio || 's. f.') + '). *' + (d.titulo || '[Título]') + '* [' + (d.gradoTipo || 'Tesis') + ', ' + (d.institucion || '[Institución]') + '].';
+    if (d.url) s += ' ' + d.url;
     return s;
   }
   if (tipo === 'conferencia') {
-    let s = `${d.autores || '[Autor]'} (${d.fecha || 's. f.'}). *${d.titulo || '[Título]'}* [Ponencia]. ${d.evento || '[Evento]'}, ${d.lugar || '[Lugar]'}.`;
-    if (d.url) s += ` ${d.url}`;
+    let s = (d.autores || '[Autor]') + ' (' + (d.fecha || 's. f.') + '). *' + (d.titulo || '[Título]') + '* [Ponencia]. ' + (d.evento || '[Evento]') + ', ' + (d.lugar || '[Lugar]') + '.';
+    if (d.url) s += ' ' + d.url;
     return s;
   }
   return '[Referencia incompleta]';
@@ -2383,7 +2186,6 @@ function actualizarPreviewBib() {
 }
 
 function formatearMarkdownAPA(s) {
-  // *texto* → <em>texto</em>
   return escaparHTML(s).replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }
 
@@ -2393,12 +2195,7 @@ function guardarBib() {
     alert('Como mínimo, indica autor o título.'); return;
   }
   const apa = generarAPA(bibTipoActual, datos);
-  const item = {
-    id: bibEditandoId || generarId('bib'),
-    tipo: bibTipoActual,
-    campos: datos,
-    apa
-  };
+  const item = { id: bibEditandoId || generarId('bib'), tipo: bibTipoActual, campos: datos, apa };
   if (bibEditandoId) {
     const idx = estado.bibliografia.findIndex(b => b.id === bibEditandoId);
     if (idx >= 0) estado.bibliografia[idx] = item;
@@ -2425,23 +2222,10 @@ function editarBib(id) {
   actualizarPreviewBib();
 }
 
-// Re-renderizar el preview con los formatos *italic* en la lista guardada
-document.addEventListener('input', e => {
-  if (e.target.matches('[data-bib-campo]')) actualizarPreviewBib();
-});
-
-// =============================================================
-//  IA: PLACEHOLDERS
-// =============================================================
-
-function iaSugerirPreguntas() { /* placeholder */ }
-function iaSugerirHipotesis() { /* placeholder */ }
-function iaPanelMapa() { /* placeholder */ }
-function iaPanelTensiones() { /* placeholder */ }
-
-// =============================================================
-//  EXPORTAR / IMPORTAR JSON
-// =============================================================
+function iaSugerirPreguntas() {}
+function iaSugerirHipotesis() {}
+function iaPanelMapa() {}
+function iaPanelTensiones() {}
 
 function exportarJSON() {
   guardarEstado();
@@ -2450,7 +2234,7 @@ function exportarJSON() {
   const a = document.createElement('a');
   a.href = url;
   const tit = (estado.meta.titulo || 'cartografia').replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase();
-  a.download = `${tit}-proyecto.json`;
+  a.download = tit + '-proyecto.json';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -2469,10 +2253,9 @@ function importarJSON(event) {
       const importado = JSON.parse(e.target.result);
       estado = Object.assign({
         meta: { titulo: '', autor: '', descripcion: '', inicio: null, modificado: null },
-        anillos: { 1: 'Palabras relacionadas', 2: 'Sinónimos', 3: 'Proximidad semántica', 4: 'Lo que se dice' },
         temaCentral: '', palabrasAnillos: [], ideas: [], hipotesis: [],
         preguntas: [], apuntes: [], contradicciones: [], opuestas: [],
-        citas: [], bibliografia: []
+        citas: [], bibliografia: [], filtrosEjes: []
       }, importado);
       guardarEstado();
       cargarEstado();
@@ -2485,56 +2268,40 @@ function importarJSON(event) {
   event.target.value = '';
 }
 
-// =============================================================
-//  GUARDAR HTML
-// =============================================================
-
 function guardarHTML() {
   guardarEstado();
   const html = document.documentElement.outerHTML;
-  // Embeber el estado actual en una etiqueta script para que al abrir el HTML guardado se cargue
   const estadoSerializado = JSON.stringify(estado);
   const htmlConEstado = html.replace(
-    '<script>',
-    `<script>
-window.__ESTADO_PRECARGADO__ = ${estadoSerializado};
-`
+    /<script>/,
+    '<script>\nwindow.__ESTADO_PRECARGADO__ = ' + estadoSerializado + ';\n'
   );
-  const blob = new Blob([htmlConEstado], { type: 'text/html' });
+  const blob = new Blob(['<!DOCTYPE html>\n' + htmlConEstado], { type: 'text/html' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
   const tit = (estado.meta.titulo || 'cartografia').replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase();
-  a.download = `${tit}-cartografia.html`;
+  a.download = tit + '-cartografia.html';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
 
-// =============================================================
-//  MODO LECTURA
-// =============================================================
-
 function alternarModoLectura() {
-  document.body.classList.toggle('modo-lectura');
+  const enLectura = document.body.classList.toggle('modo-lectura');
   const btn = document.getElementById('btn-modo');
-  btn.textContent = document.body.classList.contains('modo-lectura') ? 'Modo edición' : 'Modo lectura';
+  btn.textContent = enLectura ? 'Modo edición' : 'Modo lectura';
+  btn.classList.toggle('btn-primario', enLectura);
 }
-
-// =============================================================
-//  INICIALIZACIÓN
-// =============================================================
 
 window.addEventListener('DOMContentLoaded', () => {
   renderizarEjes();
-  // Si hay estado precargado (HTML guardado), usarlo
   if (window.__ESTADO_PRECARGADO__) {
     estado = Object.assign(estado, window.__ESTADO_PRECARGADO__);
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estado)); } catch(e) {}
   }
   cargarEstado();
-  // Cerrar modal al hacer clic en overlay
   document.getElementById('modal-cita-rel').addEventListener('click', e => {
     if (e.target.id === 'modal-cita-rel') cerrarModal();
   });
